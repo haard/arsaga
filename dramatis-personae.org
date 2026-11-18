@@ -1,0 +1,7 @@
+#+TITLE: <Saga Name> — Dramatis Personae
+#+OPTIONS: ^:nil
+
+The cast, player-facing: one entry per person the troupe has
+met, in the player's own words — who they are, what they want,
+what the player knows of them. Never a source of truth (the
+state files win); a memory aid, refreshed as the cast grows.

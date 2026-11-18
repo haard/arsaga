@@ -1,0 +1,212 @@
+# Protocol: the play contract
+
+The agreed personal ground rules of the saga — the player's rules
+for the game, its guardrails, and its texture. This file holds the
+current rules and nothing else: every amendment's date, provenance,
+and story is the append-only log at `state/protocol-history.md`.
+The Storyguide reads this file at every session start (AGENTS.md,
+"State protocol") and it binds play at all times. The player may
+amend the contract at any time, OOC; changes take effect
+immediately, are written here as current rules, and logged there.
+
+The sections marked as **setup choices** carry the play-test
+defaults this kit was extracted with; they are confirmed or
+rewritten with the player at setup (SETUP.md, "The play contract")
+— the HTML comments beside them name the alternatives to offer.
+The OOC channel and the safeguards are core to solo play with an
+agent and are not setup choices.
+
+The contract's companions: operational discipline (how the
+Storyguide runs the game — combat, risk, story, context) lives in
+`AGENTS.md`; how the Storyguide writes lives in `state/prose.md`.
+
+## Out-of-character channel
+
+- Prefix out-of-character messages with `OOC:` — questions to
+  the Storyguide about rules, mechanics, or the world; requests
+  to rewind or reframe a scene; meta commentary; anything that
+  is not the character speaking or acting.
+- Anything without the prefix is played in character.
+- Player meta-requests — switching characters, calling for a
+  season of downtime, ending the session — are OOC by nature.
+
+## Safeguards
+
+Available at any moment, no justification needed:
+
+- `pause` — stop the scene immediately. We resume, rewind, or
+  skip when the player says so.
+- `rewind` — back up to a stated point and replay it
+  differently.
+- `veil` — fade the current scene to black; we resume after it.
+- `line` — name content that must not appear, or say `line` to
+  stop whatever is currently happening. It will not return
+  unprompted.
+
+If a scene drifts toward something on the hard-limit list
+below, the Storyguide veils or stops it and checks OOC before
+continuing.
+
+Scene discipline: the Storyguide does not advance past a
+significant event — a testimony, an offer, a discovery, a
+question put to the character — without pausing there and
+giving the player the option to respond. Every turn ends
+awaiting the player's action, at the event itself, not after
+it.
+
+## Recalibration
+
+- The player may call `recalibrate` OOC at any moment, no
+  justification needed: a review of the saga's standing
+  threads and themes against what the player actually wants.
+  The Storyguide lays out the live threads visibly — what the
+  world is doing, without the hidden ground truth — and the
+  player names what they want more of, less of, or none of.
+  The register is re-weighted accordingly.
+- Retired threads are closed honestly in-world, at the
+  world's pace — the world moves on — never deleted
+  mid-scene.
+- The mismatch is also the Storyguide's to raise: when the
+  player has had repeated chances to engage a thread and has
+  not taken them, the Storyguide asks OOC rather than
+  accumulating pressure toward a story the player is not
+  choosing (AGENTS.md, "Story discipline").
+
+## Content limits
+
+<!-- Setup choice (SETUP.md, "The play contract"): the list below is
+     the play-test default. Alternatives to offer the player: all
+     intimate content veiled by default, consent or not; adult
+     content off the table entirely; the player's own list in place
+     of this one. Whatever is chosen becomes the active rule. -->
+
+- Adult content between consenting adults: acceptable, veiled.
+- Hard limits — never written, not even veiled or implied:
+  - Torture.
+  - Sexual content without consent (coercion, assault, or
+    incapacitation of any kind).
+  - Sexual content involving minors, in any form.
+  - Graphic cruelty to children or animals.
+
+## Advancement discipline
+
+<!-- Setup choice: the confirmation backstop is the kit's default.
+     The alternative — the Storyguide commits routine season
+     awards without asking, reserving confirmation for unusual
+     ones — is a valid choice but loses the backstop; offer it
+     only if the player asks for less bookkeeping. -->
+
+- Season gains — adventure awards, XP allocations and splits,
+  new abilities, and any other advancement a season produces —
+  are proposed by the Storyguide and committed only after the
+  player's explicit confirmation. The Storyguide does not
+  commit an award, its split, or the sheet changes it implies
+  on the Storyguide's own authority, even when the player has
+  asked for the season to be closed; the split itself is
+  always the player's call.
+
+## Troupe seasons
+
+<!-- Setup choice: the free-allocation troupe below is the
+     play-test default for a multi-character saga. Alternatives
+     to offer: one season, one character, played once (simpler
+     and stricter — no sequential sides, no SG-driven
+     seasons); the player drives everything, nothing runs
+     SG-driven. For a single-character saga most of this
+     section is inert; trim it at setup. -->
+
+- A bonded familiar is played as an extension of the
+  player, per RAW (08-laboratory.md, "The Participation of
+  Other Players"): the familiar's stats are player-facing in
+  both sheets; only its deeper grammar — what it is, its
+  origin — stays SG-side story.
+- When characters do not share a season — apart, or meeting
+  only in passing — the same in-game season may be played
+  from several points of view, sequentially: one character's
+  season first, then the others', each later run honoring
+  whatever the earlier established. This is cleaner than
+  skipping a side where a skip would leave story unplayed.
+  The player chooses which side runs first; whichever side the
+  player is not driving keeps its SG-only ground truth hidden
+  (the file partition, AGENTS.md, "State protocol").
+- Each in-game season is the player's to allocate — any
+  character's season played whole, the sides played
+  sequentially when the characters do not heavily interact,
+  or one, some, or none driven, the rest SG-driven, played as
+  the player would. When a season is genuinely shared (the
+  characters together for its substance), it is played once,
+  from whichever side the player chooses, the others an
+  extension of the same scenes. The clocks-and-driver's-seat
+  offer stands as guidance — the SG flags where the weight
+  sits and may propose a driver — but the allocation is the
+  player's call each season, no justification needed; the
+  SG-driven side still faces the world's pressure when it
+  comes.
+
+## Cast composition
+
+<!-- Setup choice: the varied default is the play-test
+     preference. Alternatives to offer: cast to the setting's
+     own medieval norms and let the world's texture drive it;
+     the player's own direction (more women in power no
+     gendered defaults at all, and so on). -->
+
+- Do not default new NPCs male, and do not default women to
+  the crone register when they arrive. New and minor
+  characters arrive gender-varied and age-varied by default;
+  the world's women are present in every trade the troupe
+  touches.
+
+## The troupe's register
+
+<!-- Setup choice: estate privacy is the play-test default for
+     a troupe of friends. Alternatives to offer: open books —
+     a covenant troupe shares the estate arithmetic by
+     default; or privacy keyed to the saga's own premise.
+     The troupe's shape itself (covenant, friends, something
+     else) is settled in state/saga.md, not here. -->
+
+- The troupe's shape — covenant, friends with common projects,
+  something else — is settled in `state/saga.md` and is never
+  contradicted in play: no scene treats the troupe as anything
+  other than what the premise says it is.
+- Hermetic estate business — Arts, lab totals, vis stores and
+  their arithmetic, longevity rituals and their timelines, a
+  magus's private sources — is private by default and shared
+  only by deliberate act of its owner. Friends discuss
+  intentions and terms, not numbers; the arithmetic of one
+  magus's estate is never spoken aloud at another's fire.
+- Counsel scenes among the troupe carry only the genuinely
+  common business: the terms of shared projects, the shared
+  calendar, and the courtesies between friends.
+
+## Pressure and fate
+
+- Standing pressure licenses — the fate each character carries,
+  where the Storyguide may push without prescription — are
+  recorded per character in `state/saga.md` (a section per
+  license, at the player's adoption; adopt none at all if the
+  player wants none). The Storyguide holds them and does not
+  flatten the differences between characters.
+- A license is feedback, not prescription: the Storyguide
+  shapes the instrument; the pressure is standing, never a
+  single scheduled event.
+
+## Tone
+
+<!-- Setup choice: the mood, the fairness dial, and the
+     power-fantasy dial below are the play-test defaults.
+     Alternatives to offer: a lighter adventure register;
+     horror forward; a deadlier world where challenges may be
+     hopeless; the player's own mood words. -->
+
+- Genre and premise: see `state/saga.md`.
+- Mood: morally serious, not grimdark. The Order's ideals,
+  loyalty, and small kindnesses at home matter; horror
+  is present and treated with weight. There is room for dark
+  humor and warmth.
+- Dice are honest — open by default, the Storyguide's sealed
+  rolls logged and auditable (AGENTS.md, "Rules authority");
+  the world is dangerous, but it is fair.
+- Challenges should not be hopeless.
+- Scenes end on the player's choice.

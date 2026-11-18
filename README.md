@@ -1,0 +1,82 @@
+# Arsaga — a solo Ars Magica saga kit
+
+A reusable kit for running a persistent, solo Ars Magica 5th
+Edition saga with an agent CLI: the player plays, the agent
+Storyguides. It was extracted from a play-test saga — the
+state ledger, the open-licensed rules corpus, and the play
+protocol are all saga-agnostic; a new saga is this directory
+plus a premise and a cast.
+
+## Layout
+
+    arsaga/
+    ├── AGENTS.md               # the saga's instructions, loaded into every session
+    ├── SETUP.md                # the one-time new-saga bootstrap, read on setup
+    ├── COMPACT.md              # the compaction-instruction block, injected at setup if the harness supports one
+    ├── README.md               # this file
+    ├── journal.org             # player-facing season journal (stub until setup)
+    ├── dramatis-personae.org   # player-facing cast memory aid (stub)
+    ├── ledger/                 # the state ledger: the source of truth for mechanics; the roller (`python3 -m ledger cast`) and the dice log
+    │   ├── README.md           # the ledger's design and CLI reference
+    │   └── CLOSE.md            # the session-close runbook, in order
+    ├── rules/                  # open-licensed 5e rules text (CC BY-SA 4.0, (c) Atlas Games)
+    │   ├── INDEX.md            # consult first, then the card in ref/, then the chapter file
+    │   ├── ref/                # quick-reference cards
+    │   └── supplements/        # optional depth beyond the core
+    ├── state/                  # the Storyguide's notes — the source of truth, never player-facing
+    │   ├── INDEX.md            # one-line map of where everything lives
+    │   ├── saga.md             # the premise and the house rules (stub until setup)
+    │   ├── active.md           # the dashboard: current season, clocks, pending decisions
+    │   ├── undertow.md         # the hidden ground-truth register (SG-only)
+    │   ├── covenant.md         # the home base, the cast, the live threads
+    │   ├── protocol.md         # the play contract: OOC channel, safeguards, content limits, the mood
+    │   ├── prose.md            # the style contract: how the Storyguide writes
+    │   ├── ledger.toml         # the ledger's config (stub until setup)
+    │   ├── ledger.db           # the ledger (created by `python3 -m ledger init`)
+    │   ├── characters/         # one sheet of record per character
+    │   ├── history/            # append-only record; grep on demand, never whole
+    │   └── session-log/        # per-session summaries
+    └── tools/                  # the rules-HTML build helper
+
+## Starting a saga
+
+1. Start an agent session in this directory and ask to set up
+   a new saga — the agent reads `SETUP.md` and walks the bootstrap
+   with you: the premise, the play contract, the ledger, the
+   characters, the world.
+   Setup steps live in `SETUP.md`, deliberately not in `AGENTS.md`
+   (which loads every session).
+2. Then start play — `AGENTS.md` carries the full
+   protocol: what the Storyguide reads, the state and file
+   partitions, the safeguards, and the tone.
+
+## Playing a session
+
+1. The player-facing record is `journal.org` plus the
+   per-character org mirrors; the player never needs to look
+   in `state/`.
+2. Play flows in natural language: the player switches
+   characters, calls for seasons of downtime, and ends the
+   session — then the session log is written and state
+   compressed, and the result is committed:
+
+       git add -A && git commit -m "<the session's outcome, named>"
+
+   The standing practice is a commit message that names the
+   session and what it resolved.
+3. The mechanical close runs through the ledger
+   (`ledger/CLOSE.md`): awards and spends as ledger events,
+   `python3 -m ledger render`, then `python3 -m ledger audit
+   --strict` — the session is not closed while the audit fails.
+
+## Licensing
+
+The kit — the ledger, the scaffolding, and these docs — is
+licensed CC BY-SA 4.0 (see `LICENSE`): attribute the author and
+share adaptations alike.
+
+The rules text under `rules/` is separate: (c) Atlas Games,
+fetched from the Obsidian-published Ars Magica Definitive
+Edition manuscript, CC BY-SA 4.0 — attribute Atlas Games and
+share adaptations alike if you redistribute it. Each file
+carries its attribution header.

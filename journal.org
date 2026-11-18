@@ -1,0 +1,9 @@
+#+TITLE: <Saga Name> — Season Journal
+#+OPTIONS: ^:nil
+
+Human-readable memory of the saga: one entry per in-game season,
+in order, written so the player can refresh memory of what
+happened and in what order. Compact prose, no game numbers —
+advancement lives on the character sheets; the authoritative
+state stays in =state/=. Entries are appended when seasons are
+resolved and never rewritten.

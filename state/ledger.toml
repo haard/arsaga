@@ -1,0 +1,35 @@
+# Ledger config for this saga. Hand-edited; the ledger CLI only reads it.
+# The ledger (state/ledger.db, created by `python3 -m ledger init`) is
+# the source of truth for mechanical state; the sheets' mechanical
+# tables are rendered from it.
+
+[saga]
+name = ""
+
+[paths]
+# db = "state/ledger.db"   # default: ledger.db beside this file
+# mirrors = []             # files carrying generated blocks, one per
+#                          # player-facing org mirror (<name>.org)
+# dashboards = ["state/active.md"]   # files carrying the dashboard block
+# sheets = ["state/characters/"]      # directories holding state sheets
+
+[characters]
+# id = "Display Name"
+# Roster every playable character here at setup (SETUP.md, step 4).
+
+[places]
+# Named holding actors: covenants, houses, stations the troupe holds
+# stakes at. Vis stocks, communal purses, and inventories are held per
+# place. No build snapshots, no XP awards.
+# place-id = "Place (the descriptor)"
+
+[houserules]
+# Known house rules (state/saga.md), documented here. Only the
+# reputation drip is enforced by the ledger (model.py holds a score
+# while points spread); the rest are prose conventions the SG applies.
+# reputation_drip: reputation scores are HELD while points spread;
+#   the score raises only when the news has plausibly spread in-world
+
+[economy]
+# Canonical currency denominations for this saga.
+# denominations = ["pounds", "shillings"]
