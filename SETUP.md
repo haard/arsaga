@@ -16,7 +16,11 @@ characters and the world they start in, the story shape
 player wants the saga to be about), and the starting season.
 Settle the troupe's shape (covenant, friends with common
 projects, something else) — protocol.md, "The troupe's
-register," defers to it. Settle the pressure licenses with the
+register," defers to it — and its base: a covenant it runs,
+guests at a host, or on the road with no covenant at all
+(protocol.md, "The troupe's base"). A road saga drops covenant
+management entirely; the setup's covenant steps become the
+road's (step 5). Settle the pressure licenses with the
 player (protocol.md, "Pressure and fate"): adopt none at all if
 the player wants none; a license is standing feedback, never a
 scheduled event.
@@ -29,6 +33,40 @@ switch in `state/ledger.toml` `[houserules]` (step 3). Declining
 them now closes nothing: either can be switched on later in
 play, by the same act.
 
+### Rulings the premise needs
+
+Walk the premise for the subsystems it will certainly lean on
+and check each against `rules/` (INDEX first, then the card,
+then the chapter, then the supplements). Where RAW covers it,
+note the reference in `saga.md` and move on. Where RAW is
+silent and the premise makes the gap certain to come up — not
+merely possible — settle the ruling now, with the player,
+rather than mid-scene: lay out the options, the player picks,
+and the ruling is written in `saga.md`'s house rules labeled a
+setup ruling (RAW gap), with its date. Gaps that are only
+possible wait for play, per "House rules as they come".
+
+The known case: a road saga's **lab access**. RAW covers
+setting up a lab (rules/08-laboratory.md) and studying vis
+anywhere (rules/10-long-term-events.md), and expects magi to
+give hospitality to visiting magi (rules/15-stories.md) — but
+not working in another magus's lab. Options to offer:
+
+- **By leave of the host.** A guest works in the host's lab at
+  the host's leave, for a price the host names — a service, a
+  favour owed, vis, a copy of a text. The lab is the host's:
+  its aura and its quality apply, and its personalized
+  virtues and flaws apply as they would to a visitor (or not
+  at all — the player chooses). Leave is a relationship, not a
+  right; a host can refuse.
+- **Only a lab of one's own.** No borrowed labs; a magus works
+  only where they have stopped long enough to set one up per
+  RAW. The strictest reading, and the most road-shaped.
+- **No lab work at all.** The road saga is a saga without
+  laboratories; magi advance by vis, books, teachers, and
+  adventure. Simple, and it pushes a magus toward the
+  companion's life.
+
 ## 2. The play contract
 
 Walk `state/protocol.md` with the player. The sections marked
@@ -38,7 +76,7 @@ whatever the player chooses as the active rule in place of the
 default. Confirm each choice section explicitly: content
 limits, risk dice calibration, advancement discipline,
 character shakedown, troupe seasons, cast composition, the
-troupe's register, words and deeds (where the saga sits
+troupe's register, the troupe's base, words and deeds (where the saga sits
 between talk and action — ask it as the HTML comment
 phrases it), tone. For a
 single-character saga, trim the troupe sections that are
@@ -121,7 +159,9 @@ The same holds for any character who joins the troupe later.
 ## 5. The world
 
 Write `state/covenant.md` (the home base, the cast, the first
-live threads), `state/undertow.md` (the hidden ground truth,
+live threads — for a road saga, the road instead: where the
+troupe is, its route and its reasons, its followers, the hosts
+it knows, and the first live threads), `state/undertow.md` (the hidden ground truth,
 fixed per AGENTS.md, "Story discipline" — empty is fine at
 setup), and seed `dramatis-personae.org` with the cast the
 player has met. Create the per-character history files
@@ -173,10 +213,13 @@ directory and starts play; the session-start reads and the
 
 ## House rules as they come
 
-House rules are NOT invented at setup — beyond the optional
-catalog offered in step 1, which the kit ships ready-made. The
-rest are adopted during play, with the player, and appended to `state/saga.md` (and
+House rules are NOT invented at setup, with two exceptions: the
+optional catalog offered in step 1, which the kit ships
+ready-made, and the rulings the premise makes certain (step 1,
+"Rulings the premise needs"). The rest are adopted during play,
+with the player, and appended to `state/saga.md` (and
 `state/protocol-history.md` when they amend the play contract)
-as they are. RAW covers a saga's whole start; where `rules/`
-lacks a needed subsystem, tell the player instead of
-improvising (AGENTS.md, "Rules authority").
+as they are. Where `rules/` lacks a needed subsystem, tell the
+player instead of improvising (AGENTS.md, "Rules authority") —
+and if the gap was foreseeable, it should have been a setup
+ruling.

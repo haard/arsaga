@@ -275,6 +275,71 @@ asked aloud. The class is visible; the answer stays hidden.
   shapes the instrument; the pressure is standing, never a
   single scheduled event.
 
+## The troupe's base
+
+<!-- Setup choice (SETUP.md, step 1, "The troupe's base"): which
+     of the three bases the saga has. Keep the mark chosen and
+     delete the others; for a covenant or guest saga, delete the
+     "On the road" rules beneath too. The base can change in
+     play — a road saga may found a covenant, a covenant may
+     fall — and the section is rewritten when it does. -->
+
+- **A covenant the troupe runs.** The rules' default
+  (rules/01-introduction.md; rules/06-covenants.md): the
+  covenant is a character in its own right, and its
+  management — resources, staff, loyalty, finances — is
+  played as far as the premise wants it.
+- **Guests at a host.** The troupe lives under someone else's
+  roof — a covenant, a House's seat, a lord's hall. The host's
+  management is the host's business: the troupe owes its
+  host and is owed by it, and that bond is story, not
+  bookkeeping.
+- **On the road.** No home base. The troupe travels — a seeker
+  after lost magic, a wandering magus, a mythic companion,
+  with or without followers — and no covenant is managed.
+
+On the road (kept only for a road saga):
+
+- **The season still turns.** Ars Magica's clock is the
+  season (rules/10-long-term-events.md); a road saga keeps
+  it. A travelling season is an adventure, practice, or
+  exposure source like any other; its legs are classed and
+  rolled per "Risk dice calibration".
+- **Lodging is a currency.** Shelter comes from hospitality —
+  monasteries are bound to it (rules/14-mythic-europe.md),
+  magi are expected to give it to visiting magi
+  (rules/15-stories.md), inns sell it, lords grant it with
+  strings attached. Each host is a relationship with a memory:
+  what the troupe left behind there travels ahead of it.
+- **What the magus can do away from a lab.** No laboratory
+  work: no spells invented, no items enchanted, no vis
+  extracted, no familiar bound, no longevity ritual
+  (rules/08-laboratory.md — a lab needs walls, "canvas is not
+  sufficient"). Study from raw vis needs no lab and "can, in
+  principle, be done anywhere" (rules/10-long-term-events.md,
+  "Vis"), at the place's aura; books carried, teachers met,
+  and adventure carry the rest. A lab is set up per RAW when
+  the troupe stops (Magic Theory 3, two seasons) or used at a
+  host's under the saga's lab-access ruling (state/saga.md,
+  house rules) — RAW does not cover working in another's lab,
+  so the ruling is settled at setup (SETUP.md, "Rulings the
+  premise needs").
+- **Followers.** Grogs, servants, and hangers-on are the
+  troupe's cast, not a covenant's staff. Their keep and wages
+  are purse events as they are paid (ledger/CLOSE.md); their
+  loyalty is played, not scored. A follower the troupe tracks
+  mechanically is a ledger character (`state/ledger.toml`
+  `[characters]`); the rest live in `state/covenant.md`.
+- **What travels.** The carried library, the kit, the vis, the
+  silver: inventory and purse in the ledger, per character. A
+  stake left somewhere — a cache, a deposit with a host — is a
+  place (`[places]`).
+- **The world does not wait at home.** With no base to come
+  back to, the world's clocks (AGENTS.md, "Story discipline")
+  are anchored to people and roads, not to a covenant's
+  doorstep: a faction finds the troupe where it is, or the
+  troupe's road runs into the faction's.
+
 ## Words and deeds
 
 <!-- Setup choice: ask the player "When trouble comes for the
@@ -286,8 +351,8 @@ asked aloud. The class is visible; the answer stays hidden.
      and keep the standing lines beneath either way. The mark
      can be moved later by recalibration. -->
 
-Where the saga sits between the council chamber and the open
-road: how much of its trouble yields to speech, and how much
+Where the saga sits between the council chamber and the
+wilds: how much of its trouble yields to speech, and how much
 needs the sword, the spell, flight, or a price paid.
 
 - **The council chamber.** Most trouble is settled by talk,
@@ -295,12 +360,15 @@ needs the sword, the spell, flight, or a price paid.
   and arrive as events, not as the saga's weather; force is a
   last resort and costs dearly in standing.
 - **Both roads** (the play-test default). Talk stays a strong
-  tool, one among several. At any time, at least one live
-  thread is one that talk alone cannot solve: its actor wants
+  tool, one among several. The register always holds at least
+  one thread that talk alone cannot solve: its actor wants
   something the troupe cannot give, or cannot be reached by
   speech — a predator, the starving, the zealous, the mad, the
-  Infernal, or kin whose grief has gone past speech.
-- **The open road.** Most threads carry an actor beyond speech.
+  Infernal, or kin whose grief has gone past speech. It may
+  be **sleeping** — present in the world and moving at its
+  own pace, not pressing on the troupe all the time — and it
+  surfaces when the fiction delivers it, not on a schedule.
+- **The wilds.** Most threads carry an actor beyond speech.
   Talk buys time, allies, and position; it rarely ends the
   trouble by itself.
 

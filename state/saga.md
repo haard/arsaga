@@ -30,7 +30,9 @@ A license is feedback, not prescription.>
 <Player-authorized deviations and rulings, appended as they
 are adopted, each with its date and provenance. Rulings that
 are RAW applications rather than deviations are labeled as
-such. When a ruling is superseded, it stays here, marked.>
+such; rulings settled at setup for a gap the premise makes
+certain (SETUP.md, "Rulings the premise needs" — a road
+saga's lab access, for one) are labeled setup rulings. When a ruling is superseded, it stays here, marked.>
 
 ## Optional house rules (the kit's catalog)
 

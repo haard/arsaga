@@ -71,7 +71,9 @@ the saga, not at session start.
   (`ledger cast`), the modifiers stated before the roll, the
   outcome paused for the player.
 - If `rules/` lacks a needed subsystem, tell the player instead of
-  improvising rules.
+  improvising rules. Gaps the premise makes certain are settled
+  as setup rulings (SETUP.md, "Rulings the premise needs");
+  check `state/saga.md` for them first.
 
 ## Agency
 
