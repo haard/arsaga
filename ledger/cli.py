@@ -37,8 +37,9 @@ name = ""
 # place. No build snapshots, no XP awards.
 
 [houserules]
-# Known house rules (state/saga.md); reputation drip enforced in
-# model.py, rest prose-only.
+# Optional house rules (state/saga.md). Absent or false is RAW.
+# reputation_drip = false   # scores held while the news spreads
+# language_drip = false     # immersion XP in a living language
 
 [economy]
 # denominations = ["pounds"]
@@ -186,6 +187,80 @@ def cmd_roster(args) -> None:
         print("  %-14s (in ledger, not in config)" % actor)
 
 
+# ---------------------------------------------------------------------------
+# Optional house rules (state/saga.md; the switches live in ledger.toml)
+# ---------------------------------------------------------------------------
+
+HOUSE_RULES = {
+    "reputation_drip": "the reputation drip: Reputation scores are held"
+                       " while the news spreads; raises land with"
+                       " `reputation --raise`",
+    "language_drip": "the language drip: immersion XP in a living"
+                     " language (+2 full, +1 partial, to score 3) beside"
+                     " the season's other source",
+}
+
+LANGUAGE_DRIP_SOURCE = "language-drip"
+LANGUAGE_DRIP_CAP = 3          # the drip stops at this score
+LANGUAGE_DRIP_MAX = 2          # full immersion, per season
+
+
+def houserule(config: dict, name: str) -> bool:
+    """True when the optional house rule is switched on in ledger.toml.
+
+    Absent or false is RAW. Only a literal ``true`` switches a rule on.
+    """
+    return config.get("houserules", {}).get(name) is True
+
+
+def active_houserules(config: dict) -> list[str]:
+    return [name for name in HOUSE_RULES if houserule(config, name)]
+
+
+def _check_language_drip(config, conn, actor, season, name, amount) -> None:
+    """The language drip's limits (saga.md, "The language drip")."""
+    if not houserule(config, "language_drip"):
+        raise CliError(
+            "--source %s needs the language drip switched on"
+            " ([houserules] language_drip = true in ledger.toml)"
+            % LANGUAGE_DRIP_SOURCE)
+    if amount > LANGUAGE_DRIP_MAX:
+        raise CliError("the language drip is at most +%d XP a season"
+                       " (+2 full immersion, +1 partial)"
+                       % LANGUAGE_DRIP_MAX)
+    events = store.read_events(conn)
+    states = model.fold(events)
+    state = states.get(actor)
+    if state is not None:
+        prog = model.ability_progress(state, name)
+        if prog.score >= LANGUAGE_DRIP_CAP:
+            raise CliError(
+                "%s is at %d: the language drip stops at score %d; only"
+                " dedicated study advances it now"
+                % (name, prog.score, LANGUAGE_DRIP_CAP))
+        room = rules.ability_cost_to(LANGUAGE_DRIP_CAP) - prog.pool
+        if amount > room:
+            raise CliError(
+                "%s: +%d would carry past score %d; the drip may add at"
+                " most %d" % (name, amount, LANGUAGE_DRIP_CAP, room))
+    reversed_ids = {e["payload"]["event_id"] for e in events
+                    if e["type"] == "reverse"}
+    for event in events:
+        if (event["id"] in reversed_ids or event["actor"] != actor
+                or event["season"] != season):
+            continue
+        payload = event["payload"]
+        if (event["type"] == "award_xp" and payload["target"] == "ability"
+                and payload["name"] == name):
+            if payload.get("source") == LANGUAGE_DRIP_SOURCE:
+                raise CliError("%s already took the language drip in %s"
+                               " (event %d)" % (name, season, event["id"]))
+            raise CliError(
+                "%s is this season's advancement source (event %d): the"
+                " language drip never applies on top of it"
+                % (name, event["id"]))
+
+
 def cmd_snapshot(args) -> None:
     config, _, db_path = resolve_saga(args.saga)
     _require_character(config, args.char)
@@ -222,6 +297,12 @@ def cmd_award(args) -> None:
         raise CliError("amount must be positive")
     conn = open_ledger(db_path)
     try:
+        if args.source == LANGUAGE_DRIP_SOURCE:
+            if target != "ability":
+                raise CliError("the language drip applies to languages"
+                               " (abilities), never to arts")
+            _check_language_drip(config, conn, args.char, season, name,
+                                 int(amount))
         event_id = _append_checked(conn, season, session, "award_xp",
                                    args.char, {
                                        "target": target, "name": name,
@@ -553,6 +634,170 @@ def cmd_item(args) -> None:
           % (event_id, args.actor, args.op, args.item, args.qty, held))
 
 
+def cmd_note(args) -> None:
+    config, _, db_path = resolve_saga(args.saga)
+    _warn_roster(config, args.actor)
+    season, session = _event_common(args)
+    key = "%s:%s" % (args.target, args.name)
+    conn = open_ledger(db_path)
+    try:
+        event_id = _append_checked(conn, season, session, "note_set",
+                                   args.actor,
+                                   {"target": args.target,
+                                    "key": key,
+                                    "text": args.text})
+        state = model.fold(store.read_events(conn))[args.actor]
+    finally:
+        conn.close()
+    shown = state.notes.get(key, "")
+    print("event %d: %s note %s -> %s"
+          % (event_id, args.actor, key, shown))
+
+
+def _reputation_raise_cost(rep: dict) -> int:
+    """RAW: a Reputation advances like an Ability (rules/10)."""
+    return (rep["score"] + 1) * 5
+
+
+def cmd_reputation(args) -> None:
+    """Bank Reputation points; raise the score per RAW or the drip.
+
+    RAW (no house rule): a raise lands when the bank reaches the
+    ability-style cost, and the cost leaves the bank. With the
+    reputation drip on, the score HOLDS while the news spreads and
+    the SG lands the raise with --raise. House Acclaim keeps its own
+    cumulative ladder: its score is only ever set with --score.
+    """
+    config, _, db_path = resolve_saga(args.saga)
+    _warn_roster(config, args.actor)
+    season, session = _event_common(args)
+    if args.raise_ and (args.points is not None or args.score is not None):
+        raise CliError("--raise lands a banked raise; it takes no"
+                       " --points or --score")
+    if not args.raise_ and args.points is None:
+        raise CliError("--points is required (or --raise)")
+    key = "%s (%s)" % (args.name, args.group)
+    acclaim = model.is_acclaim(key)
+    drip = houserule(config, "reputation_drip")
+    conn = open_ledger(db_path)
+    lines = []
+    try:
+        states = model.fold(store.read_events(conn))
+        before = (states[args.actor].reputations.get(key)
+                  if args.actor in states else None)
+        if args.raise_:
+            if acclaim:
+                raise CliError("House Acclaim reads its own ladder; set"
+                               " the score with --points/--score")
+            if before is None or before["score"] < 1:
+                raise CliError("%s has no scored Reputation %s to raise"
+                               % (args.actor, key))
+            cost = _reputation_raise_cost(before)
+            if before["points"] < cost:
+                raise CliError("%s banks %d of the %d a raise to %d costs"
+                               % (key, before["points"], cost,
+                                  before["score"] + 1))
+            event_id = _append_checked(
+                conn, season, session, "reputation_gain", args.actor,
+                {"name": args.name, "group": args.group, "points": -cost,
+                 "score": before["score"] + 1,
+                 "reason": "raise lands: %s" % args.reason})
+        else:
+            payload = {"name": args.name, "group": args.group,
+                       "points": args.points, "reason": args.reason}
+            if args.score is not None:
+                payload["score"] = args.score
+            elif before is None or before["score"] < 1:
+                lines.append(
+                    "note: %s has no score yet; a new Reputation starts at"
+                    " 1 (rules/10) -- pass --score 1 when it is earned"
+                    % key)
+            event_id = _append_checked(conn, season, session,
+                                       "reputation_gain", args.actor,
+                                       payload)
+            rep = model.fold(store.read_events(conn))[args.actor] \
+                .reputations[key]
+            while (not acclaim and rep["score"] >= 1
+                   and rep["points"] >= _reputation_raise_cost(rep)):
+                cost = _reputation_raise_cost(rep)
+                if drip:
+                    lines.append(
+                        "held: the bank reaches the raise to %d (%d/%d);"
+                        " the score holds until the news has spread"
+                        " (saga.md, the reputation drip) -- land it with"
+                        " `reputation %s --name %r --group %r --raise"
+                        " --reason ...`"
+                        % (rep["score"] + 1, rep["points"], cost,
+                           args.actor, args.name, args.group))
+                    break
+                raise_id = _append_checked(
+                    conn, season, session, "reputation_gain", args.actor,
+                    {"name": args.name, "group": args.group,
+                     "points": -cost, "score": rep["score"] + 1,
+                     "reason": "raise (RAW, rules/10): the bank reaches"
+                               " %d" % cost})
+                lines.append("event %d: raise to %d (RAW: %d points"
+                             " spent from the bank)"
+                             % (raise_id, rep["score"] + 1, cost))
+                rep = model.fold(store.read_events(conn))[args.actor] \
+                    .reputations[key]
+        state = model.fold(store.read_events(conn))[args.actor]
+    finally:
+        conn.close()
+    print("event %d: %s reputation %s -> %s"
+          % (event_id, args.actor, key,
+             model.reputation_display(key, state.reputations[key])))
+    for line in lines:
+        print(line)
+
+
+def cmd_spell(args) -> None:
+    """learn / forget / correct a spell. ``correct`` is forget + learn:
+    the way to fix a snapshot's spell without touching the snapshot
+    (CLOSE.md, "Snapshots are cutover-only")."""
+    config, _, db_path = resolve_saga(args.saga)
+    _warn_roster(config, args.actor)
+    season, session = _event_common(args)
+    if args.op in ("learn", "correct"):
+        missing = [f for f in ("technique", "form", "level")
+                   if getattr(args, f) is None]
+        if missing:
+            raise SystemExit("spell %s: needs --%s" % (
+                args.op, ", --".join(missing)))
+    conn = open_ledger(db_path)
+    try:
+        if args.op in ("forget", "correct"):
+            # Refuse before writing: a forget of an unknown spell would
+            # break the fold for every later read.
+            states = model.fold(store.read_events(conn))
+            target = args.old_name or args.name
+            spells = states[args.actor].spells if args.actor in states else []
+            if not any(sp.get("name") == target for sp in spells):
+                raise CliError("%r does not know %r" % (args.actor, target))
+        ids = []
+        if args.op in ("forget", "correct"):
+            ids.append(_append_checked(
+                conn, season, session, "spell_forget", args.actor,
+                {"name": args.old_name or args.name,
+                 "reason": args.reason}))
+        if args.op in ("learn", "correct"):
+            ids.append(_append_checked(
+                conn, season, session, "learn_spell", args.actor,
+                {"name": args.name, "technique": args.technique,
+                 "form": args.form, "level": args.level,
+                 "source": args.source, "note": args.reason}))
+        state = model.fold(store.read_events(conn))[args.actor]
+    finally:
+        conn.close()
+    known = [sp for sp in state.spells if sp.get("name") == args.name]
+    shown = ("%s (%s%s %d)" % (args.name, known[0]["technique"][:2],
+                                known[0]["form"][:2], known[0]["level"])
+             if known else "%s -- not known" % args.name)
+    print("event%s %s: %s spell %s -> %s" % (
+        "s" if len(ids) > 1 else "", ", ".join(map(str, ids)),
+        args.actor, args.op, shown))
+
+
 def cmd_cast(args) -> None:
     """Roll a die. Every roll is logged; a sealed roll records the
     purpose and hides the result until the player reveals it."""
@@ -623,6 +868,24 @@ def cmd_exchange(args) -> None:
     sees; after the player calls the release, cast the dice and re-run
     with the rolled values.
     """
+    if args.spell_damage is not None:
+        if args.damage_base is not None or args.attack_base is not None:
+            raise SystemExit("exchange: --spell-damage replaces"
+                             " --attack-base/--damage-base")
+        try:
+            result = rules.resolve_spell_damage(
+                spell_damage=args.spell_damage,
+                damage_roll=args.damage_roll,
+                soak=args.soak, soak_roll=args.soak_roll, size=args.size,
+                attacker=args.attacker or "", defender=args.defender or "")
+        except ValueError as exc:
+            raise SystemExit("exchange: %s" % exc)
+        for line in result.lines:
+            print(line)
+        return
+    if args.attack_base is None or args.damage_base is None:
+        raise SystemExit("exchange: --attack-base and --damage-base are"
+                         " required (or use --spell-damage)")
     result = rules.resolve_exchange(
         attack_base=args.attack_base,
         attack_roll=args.attack_roll,
@@ -670,6 +933,10 @@ def format_brief(config: dict, events: list[dict],
         wanted = set(actors)
         order = [a for a in order if a in wanted]
     out = ["Season: %s" % (season or "(no events)")]
+    rules_on = active_houserules(config)
+    if rules_on:
+        out.append("House rules on: " + ", ".join(
+            name.replace("_", " ") for name in rules_on))
     for actor in order:
         state = states.get(actor)
         if state is None:
@@ -942,6 +1209,60 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--session", type=int)
     p.set_defaults(func=cmd_item)
 
+    p = sub.add_parser("note",
+                       help="set a note on a rendered row (specialties, flavor)")
+    p.add_argument("actor")
+    p.add_argument("--target", required=True,
+                   choices=("abilities", "arts", "reputations"),
+                   help="which rendered section the note hangs on")
+    p.add_argument("--name", required=True,
+                   help="the row's name, e.g. the ability as shown in the table")
+    p.add_argument("--text", required=True,
+                   help="the note text (e.g. the specialty)")
+    p.add_argument("--season", required=True)
+    p.add_argument("--session", type=int)
+    p.set_defaults(func=cmd_note)
+
+    p = sub.add_parser("reputation",
+                       help="bank Reputation points (rules/10, Changing"
+                            " Reputations); raises per RAW, or held"
+                            " under the reputation drip")
+    p.add_argument("actor")
+    p.add_argument("--name", required=True,
+                   help="the content: what the Reputation is for")
+    p.add_argument("--group", required=True,
+                   help="the type: Local, Ecclesiastical, Hermetic")
+    p.add_argument("--points", type=int,
+                   help="one per noteworthy deed witnessed")
+    p.add_argument("--score", type=int,
+                   help="the explicit score (a new Reputation starts at 1)")
+    p.add_argument("--raise", dest="raise_", action="store_true",
+                   help="land a banked raise (the reputation drip: once"
+                        " the news has spread); the cost leaves the bank")
+    p.add_argument("--reason", required=True,
+                   help="the deeds, and who witnessed them (with --raise:"
+                        " where and how the news spread)")
+    p.add_argument("--season", required=True)
+    p.add_argument("--session", type=int)
+    p.set_defaults(func=cmd_reputation)
+
+    p = sub.add_parser("spell",
+                       help="learn, forget, or correct a known spell")
+    p.add_argument("actor")
+    p.add_argument("op", choices=("learn", "forget", "correct"))
+    p.add_argument("--name", required=True)
+    p.add_argument("--old-name",
+                   help="correct: the name being replaced, if it changes")
+    p.add_argument("--technique")
+    p.add_argument("--form")
+    p.add_argument("--level", type=int)
+    p.add_argument("--source", default="other",
+                   help="learn: lab/teaching/book/build/other")
+    p.add_argument("--reason", required=True)
+    p.add_argument("--season", required=True)
+    p.add_argument("--session", type=int)
+    p.set_defaults(func=cmd_spell)
+
     p = sub.add_parser("cast",
                        help="roll a die; every roll is logged,"
                             " --secret seals the result")
@@ -971,7 +1292,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("exchange",
                        help="state or resolve a combat exchange"
                             " (stateless arithmetic; dice stay in cast)")
-    p.add_argument("--attack-base", type=int, required=True,
+    p.add_argument("--attack-base", type=int, default=None,
                    metavar="N",
                    help="attacker's Attack Total without the die"
                         " (Dexterity + ability + weapon)")
@@ -987,10 +1308,19 @@ def build_parser() -> argparse.ArgumentParser:
                    help="the cast stress-die result")
     p.add_argument("--defense-botched", action="store_true",
                    help="the defense roll botched")
-    p.add_argument("--damage-base", type=int, required=True, metavar="N",
+    p.add_argument("--damage-base", type=int, default=None, metavar="N",
                    help="Strength + weapon damage modifier")
+    p.add_argument("--spell-damage", type=int, default=None, metavar="X",
+                   help="spell mode: the spell's +X (rules/11, Spell"
+                        " Damage); stress die + X vs Soak + stress die,"
+                        " no Attack Advantage")
+    p.add_argument("--damage-roll", type=int, default=None, metavar="N",
+                   help="spell mode: the cast stress die added to +X")
+    p.add_argument("--soak-roll", type=int, default=None, metavar="N",
+                   help="spell mode: the cast stress die added to Soak")
     p.add_argument("--soak", type=int, required=True, metavar="N",
-                   help="defender's Soak Total (static; no penalties apply)")
+                   help="defender's Soak Total (no penalties apply;"
+                        " static in melee, + a stress die in spell mode)")
     p.add_argument("--size", type=int, required=True, metavar="N",
                    help="defender's Size (wound bands)")
     p.add_argument("--attacker", default="",

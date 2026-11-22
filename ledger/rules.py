@@ -257,6 +257,67 @@ def resolve_exchange(attack_base: int,
     return result
 
 
+def resolve_spell_damage(spell_damage: int,
+                         damage_roll: int | None = None,
+                         soak: int = 0,
+                         soak_roll: int | None = None,
+                         size: int = 0,
+                         attacker: str = "",
+                         defender: str = "") -> ExchangeResult:
+    """Spell damage, stated or resolved.
+
+    rules/11-obstacles.md, "Spell Damage": "Spells list their damage
+    as '+X'. This means roll a stress die and add X to calculate the
+    Damage Total. The target's Soak Total + Stress Die is then
+    subtracted from this to determine the wounds suffered. When a
+    spell is aimed, an Attack Advantage is calculated, but it does not
+    affect the damage dealt." So there is no Attack Advantage term; an
+    aimed spell's hit or miss is decided before this is called. Magic
+    Resistance and Penetration are also settled first.
+
+    With neither roll given, the damage is only STATED. Both dice are
+    cast with ``ledger cast --type stress`` and passed in.
+    """
+    def who(noun: str, name: str) -> str:
+        return "%s (%s)" % (noun, name) if name else noun
+
+    result = ExchangeResult()
+    if damage_roll is None and soak_roll is None:
+        result.lines.append("Spell damage stated -- %s vs %s:"
+                            % (who("spell", attacker),
+                               who("soak", defender)))
+        result.lines.append("  Damage Total: %+d + stress die"
+                            % spell_damage)
+        result.lines.append("  Soak Total:   %d + stress die" % soak)
+        result.lines.append("  Size:         %+d" % size)
+        result.lines.append(
+            "  roll both with `ledger cast --type stress`, then re-run"
+            " with --damage-roll/--soak-roll")
+        return result
+    if damage_roll is None or soak_roll is None:
+        raise ValueError("spell damage needs both --damage-roll and"
+                         " --soak-roll (or neither, to state it)")
+    result.damage_total = spell_damage + damage_roll
+    soak_total_rolled = soak + soak_roll
+    result.through = result.damage_total - soak_total_rolled
+    result.wound = wound_band(result.through, size)
+    result.lines.append("Damage Total %d (%+d + %d) vs Soak %d (%d + %d)"
+                        % (result.damage_total, spell_damage, damage_roll,
+                           soak_total_rolled, soak, soak_roll))
+    penalty = WOUND_PENALTIES.get(result.wound)
+    if result.wound == "None":
+        result.lines.append("%d through -- no wound" % result.through)
+    elif penalty is not None:
+        result.lines.append("%d through -- %s wound (penalty %d)"
+                            % (result.through, result.wound, penalty))
+    elif result.wound == "Incapacitating":
+        result.lines.append("%d through -- Incapacitating wound"
+                            " (no actions possible)" % result.through)
+    else:
+        result.lines.append("%d through -- dead" % result.through)
+    return result
+
+
 # ---------------------------------------------------------------------------
 # Dice (rules/ref/die-rolls.md)
 # ---------------------------------------------------------------------------

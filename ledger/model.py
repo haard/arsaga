@@ -30,13 +30,14 @@ class ActorState:
     confidence: int = 0
     warping: int = 0                                          # points pool
     reputations: dict[str, dict] = field(default_factory=dict)
-    # {"Name (Group)": {"score": int, "points": int}} -- two grammars
-    # under the one drip rule (saga.md): a GENERAL reputation banks
-    # its points per RAW, read against the ability-style next cost,
+    # {"Name (Group)": {"score": int, "points": int}} -- two grammars:
+    # a GENERAL reputation banks its points per RAW, read against the
+    # ability-style next cost (a raise spends the cost from the bank),
     # and House Acclaim's points hold the SPREAD total, read against
-    # the cumulative ladder below. Either way the drip rule HOLDS
-    # the score while the news travels: the score is an explicit
-    # fact, never derived from the pool.
+    # the cumulative ladder below. Either way the score is an explicit
+    # fact, never derived from the pool: the CLI lands raises -- at
+    # once per RAW, or when the news has spread under the optional
+    # reputation drip (saga.md; ledger.toml [houserules]).
     notes: dict[str, str] = field(default_factory=dict)
     aging: list[dict] = field(default_factory=list)
     might_max: int = 0    # Might score; 0 = no Might (humans)
@@ -114,6 +115,13 @@ def fold(events: list[dict]) -> dict[str, ActorState]:
             target[payload["name"]] = target.get(payload["name"], 0) + payload["amount"]
         elif type_ == "learn_spell":
             state.spells.append(payload)
+        elif type_ == "spell_forget":
+            keep = [sp for sp in state.spells
+                    if sp.get("name") != payload["name"]]
+            if len(keep) == len(state.spells):
+                raise ModelError("spell_forget: %s does not know %r"
+                                 % (actor, payload["name"]))
+            state.spells = keep
         elif type_ == "vis_gain":
             state.vis[payload["art"]] = state.vis.get(payload["art"], 0) + payload["pawns"]
         elif type_ == "vis_spend":

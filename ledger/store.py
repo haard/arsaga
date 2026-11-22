@@ -52,6 +52,7 @@ EVENT_TYPES = {
     "build_snapshot",
     "award_xp",
     "learn_spell",
+    "spell_forget",
     "vis_gain",
     "vis_spend",
     "purse_credit",
@@ -214,6 +215,14 @@ def validate(type_: str, payload: dict) -> dict:
             "level": _need_pos(payload, "level"),
             "source": _opt(payload, "source", "other"),
             "note": _opt(payload, "note", ""),
+        }
+
+    if type_ == "spell_forget":
+        # Removes a known spell by name: a correction (forget, then
+        # learn it right) or a lawful re-evaluation of an unplayed build.
+        return {
+            "name": _need_str(payload, "name"),
+            "reason": _opt(payload, "reason", ""),
         }
 
     if type_ in ("vis_gain", "vis_spend"):

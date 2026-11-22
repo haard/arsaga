@@ -152,6 +152,7 @@ fields.
 | `warping_gain` | points, cause | "the ritual's annual drip" |
 | `might_spend` / `might_recover` | points, reason, rule | per the saga's Might recovery rule |
 | `aging_roll` | year, die, modifiers, ritual (bool), effects (points, apparent age, decrepitude) | "die 7, total −1" |
+| `spell_forget` | name, reason | "a corrected level" |
 | `reputation_gain` | name, group, points, reason | "a local reputation +2" |
 | `note_set` | target, key, text | player-facing flavor on any derived row |
 | `reverse` | event_id, reason | compensating event; undoes a mistaken event in the audit trail |
@@ -284,11 +285,24 @@ python3 -m ledger init
 python3 -m ledger roster                        # list characters and places
 python3 -m ledger snapshot <char> <file.json>   # load a build snapshot (cutover only)
 python3 -m ledger award <char> (--ability NAME XP | --art NAME XP) --season "Summer 1230" [--session N] [--source ...] [--reason "..."]
+                                              # --source language-drip: the language drip (house rule):
+                                              # at most +2, once a season, never past score 3, never in a
+                                              # season the language is already the advancement source
 python3 -m ledger vis <char> gain|spend --art Auram --pawns 3 [--origin "..." | --purpose "..."] --season "..." [--session N]
 python3 -m ledger purse <char> credit|debit --amount 10 --denomination pounds --season "..." [--session N] [--counterparty "..."] [--reason "..."]
 python3 -m ledger confidence <char> gain|spend --points 3 --reason "..." --season "..." [--session N]
 python3 -m ledger warping <char> --points 1 --cause "..." --season "..." [--session N]   # gain only; warping never decreases
 python3 -m ledger item <char> gain|lose --item "crossbow" [--qty 1] --season "..." [--session N]
+python3 -m ledger note <char> --target abilities|arts|reputations --name "Single Weapon" --text "longsword" --season "..." [--session N]
+                                              # set the note on a rendered row (specialty, flavor)
+python3 -m ledger spell <char> learn|forget|correct --name "..." [--old-name "..."] [--technique T --form F --level N] --reason "..." --season "..." [--session N]
+                                              # correct = forget + learn: fixes a snapshot spell without touching the snapshot
+python3 -m ledger reputation <char> --name "Negotiator" --group Local --points 1 [--score 1] --reason "..." --season "..." [--session N]
+                                              # one point per noteworthy deed (rules/10); --score sets the score;
+                                              # RAW: the raise lands when the bank reaches (score+1)x5;
+                                              # reputation drip on: the score holds ("held: ...")
+python3 -m ledger reputation <char> --name "Negotiator" --group Local --raise --reason "the news reached ..." --season "..."
+                                              # reputation drip: land a banked raise once the news has spread
 python3 -m ledger might <char> spend|recover --points 1 --reason "..." --season "..." [--session N]
 python3 -m ledger reverse <event_id> --season "..." --reason "..."    # append a reversing event
 python3 -m ledger cast [--type simple|stress] [--botch N] [--secret] --purpose "..." [--actor id] [--season s] [--session N]
@@ -299,6 +313,9 @@ python3 -m ledger exchange --attack-base N [--attack-roll N] [--attack-botched] 
                            --damage-base N --soak N --size N [--attacker s] [--defender s]
                                               # state or resolve a combat exchange; stateless,
                                               # the dice stay in cast
+python3 -m ledger exchange --spell-damage X [--damage-roll N --soak-roll N] --soak N --size N
+                                              # spell mode (rules/11, Spell Damage): stress die + X
+                                              # vs Soak + stress die, no Attack Advantage
 python3 -m ledger extract <sheet.md> [--json] [--actor id]  # dry-run: parse a sheet
 python3 -m ledger show <char> [--abilities|--arts|--vis|--purse|--confidence|--warping|--might|--inventory|--reputations|...]
 python3 -m ledger render                       # refresh all generated blocks
@@ -337,9 +354,12 @@ name = "The Saga's Name"
 # place. No build snapshots, no XP awards.
 
 [houserules]
-# Known house rules (state/saga.md), documented here. Only the
-# reputation drip is enforced by the ledger (model.py holds a score
-# while points spread); the rest are prose conventions the SG applies.
+# Optional house rules (state/saga.md, "Optional house rules"),
+# switched here; absent or false is RAW. `brief` names those on.
+# reputation_drip = true   # reputation scores HELD while the news
+#                          # spreads; raises land with `reputation --raise`
+# language_drip = true     # `award --source language-drip` allowed,
+#                          # and its limits checked
 
 [economy]
 # denominations = ["pounds", "shillings"]   # base unit first

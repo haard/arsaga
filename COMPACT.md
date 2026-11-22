@@ -27,6 +27,10 @@ Preserve in the summary:
   one line.
 - The active player character and the open scene's situation:
   where they are, what awaits their action.
+- What was established in played scenes — decisions made,
+  things said and done in the fiction, outcomes rolled —
+  marked as play-established, since the files may not carry
+  them yet.
 - Pending player decisions, open offers, and the loose
   threads the player is chasing.
 - Pointers, not contents: which files hold the truth —
@@ -42,6 +46,14 @@ Do not:
   Confidence, Warping. The ledger holds them; `python3 -m
   ledger brief` and `python3 -m ledger show <id>` are their
   voice, and the summary asserting a number invites drift.
+- Invent or infer: do not add, smooth, or generalize anything
+  that was not actually said or established. Where a
+  canon-shaped fact — a name, a number, a date, a
+  relationship — is uncertain or half-remembered, do not
+  restate a guess; name the file that owns the fact and
+  instruct that it be checked before the fact is used again.
+- Carry anything generated in a scene that was rewound or
+  corrected: the correction survives, the leak does not.
 - Resolve open questions or decide anything in the summary;
   it records that they are open, nothing more.
 

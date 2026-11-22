@@ -63,7 +63,8 @@ the saga, not at session start.
   never ledger events.
 - Combat plays by its own discipline: the combat chapter
   (rules/11-obstacles.md) is read before any fight opens, every
-  time — never run from memory. Combat plays in short beats — an
+  time — never run from memory — together with the cards
+  `rules/ref/combat.md` and `rules/ref/wounds-fatigue.md`. Combat plays in short beats — an
   exchange, a moment, a development — and each beat pauses for the
   player's action before the next opens; never resolve a whole
   fight in one narration. All combat dice in the open
@@ -116,7 +117,9 @@ the saga, not at session start.
   `ledger cast --secret` — SG-side ground truth, held with the
   undertow register, auditable and hidden until the player asks)
   or makes a straight SG call
-  on whether it is included.
+  on whether it is included. The die's classes and bands —
+  routine, hazard, danger, and what precautions buy — are the
+  play contract's (protocol.md, "Risk dice calibration").
 - A surfaced risk can interrupt compression. A season or a
   travel leg that would otherwise compress into summary can be
   broken mid-flow — "as you ride past the town, this happens" —
@@ -172,6 +175,11 @@ time, invisible to the player until it surfaces. In practice:
 - NPC drives are consistent over time: the same factions keep
   the same wants, and their pressure accumulates between
   appearances rather than resetting.
+- Not everything yields to talk: how much of the saga's
+  trouble can be talked down is the play contract's mark
+  (protocol.md, "Words and deeds"), kept by the world's
+  actors. Temperaments are fixed before the scene and never
+  softened on contact.
 - Player character virtue is not exempt from the world's
   judgment: a career can be perfectly in character and still
   disappoint the powers that invested in it — and their
@@ -282,12 +290,18 @@ invented and then built upon.
   (the hidden ground-truth register; "Story discipline" below),
   `state/protocol.md`, `state/prose.md`, `state/covenant.md`, the live sheets
   of the characters in play in `state/characters/`, and the newest file in
-  `state/session-log/` — then run `python3 -m ledger brief`: the
+  `state/session-log/`, and the two always-live quick-reference
+  cards, `rules/ref/die-rolls.md` and `rules/ref/spellcasting.md`
+  (casting and rolls come up nearly every session; the other cards
+  load on trigger — "Rules authority") — then run `python3 -m ledger brief`: the
   ledger's fold (the season cursor, each actor's headline balances, the
   season's ledger tail) is the mechanical check on the dashboard before
   play opens. The history layer under `state/history/` is read
   on demand — grep, never whole files. `state/saga.md` holds the premise
   and the house rules; consult the relevant rule when adjudicating.
+  The optional house rules the saga has switched on (the reputation
+  and language drips, "Optional house rules") are the ones `brief`
+  names; the rest stay RAW.
   `state/INDEX.md` maps where everything lives.
 - Layers: `state/active.md` is the dashboard and single status location.
   `state/history/` holds the append-only record — `chronicle.md` (the
@@ -312,6 +326,10 @@ invented and then built upon.
   player-facing files, not only in `state/`.
 - During play: at the end of each scene, append newly established
   facts, injuries, and NPC status changes to the relevant files.
+- New characters: a player character built at setup or joining
+  later plays a shakedown first (protocol.md, "Character
+  shakedown") — its build stays revisable until the shakedown
+  closes, and the dashboard names every open one.
 - Switching characters: when the player switches to another
   character, update `state/active.md`, read that character's sheet, and adjust
   narrative perspective accordingly.
@@ -320,7 +338,8 @@ invented and then built upon.
   in-game season in `state/active.md` (the dashboard), and record
   results in the character's sheet; the season's history is appended
   to `state/history/chronicle.md` at session close.
-- Session end: when the player ends the session, write a summary
+- Session end: before proposing the season's awards, read
+  `rules/ref/advancement.md`. When the player ends the session, write a summary
   to `state/session-log/NNN-<date>.md` (events, experience earned,
   loose threads), then compress it: rulings into `state/saga.md`
   (house rules), live state into `state/active.md`, the live sheets,
@@ -335,7 +354,9 @@ invented and then built upon.
   `python3 -m ledger audit --strict` — the session is not closed
   while the audit fails. Before writing the session log, `python3 -m
   ledger diff --since "<season>"` answers "what moved since" from the
-  ledger directly. The full procedure, in order, is
+  ledger directly. The last step is a git commit of the whole
+  session (state, sheets, `state/ledger.db`) — the restore point.
+  The full procedure, in order, is
   `ledger/CLOSE.md` — follow it rather than exploring the ledger.
 - Season journal: `journal.org` (repo root) holds one entry per
   in-game season, written so the player can refresh memory of

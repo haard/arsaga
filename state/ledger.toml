@@ -24,11 +24,18 @@ name = ""
 # place-id = "Place (the descriptor)"
 
 [houserules]
-# Known house rules (state/saga.md), documented here. Only the
-# reputation drip is enforced by the ledger (model.py holds a score
-# while points spread); the rest are prose conventions the SG applies.
-# reputation_drip: reputation scores are HELD while points spread;
+# Optional house rules (state/saga.md, "Optional house rules"). Each is
+# chosen at setup (SETUP.md, step 1) or switched on later by player
+# amendment; absent or false is RAW. `ledger brief` names those on.
+# reputation_drip: reputation scores are HELD while the points bank;
 #   the score raises only when the news has plausibly spread in-world
+#   (`ledger reputation ... --raise`). Off: the raise lands per RAW
+#   the moment the bank reaches (score + 1) x 5.
+# language_drip: immersion XP in a living language beside the season's
+#   other source (`ledger award ... --source language-drip`; the ledger
+#   checks +2 max, once a season, the score-3 cap, no double source).
+reputation_drip = false
+language_drip = false
 
 [economy]
 # Canonical currency denominations for this saga.

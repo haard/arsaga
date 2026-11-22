@@ -271,3 +271,42 @@ class TestExchangeCli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSpellDamage(unittest.TestCase):
+    """rules/11-obstacles.md, "Spell Damage": stress die + X against
+    Soak Total + stress die, no Attack Advantage."""
+
+    def test_resolved(self):
+        r = rules.resolve_spell_damage(9, damage_roll=6, soak=2,
+                                       soak_roll=3, size=0)
+        self.assertEqual(r.damage_total, 15)
+        self.assertEqual(r.through, 10)
+        self.assertEqual(r.wound, "Medium")
+
+    def test_soak_wins(self):
+        r = rules.resolve_spell_damage(5, damage_roll=1, soak=7,
+                                       soak_roll=4, size=0)
+        self.assertEqual(r.wound, "None")
+
+    def test_stated_needs_no_rolls(self):
+        r = rules.resolve_spell_damage(9, soak=2, size=0)
+        self.assertIn("+9 + stress die", r.lines[1])
+        self.assertEqual(r.wound, "")
+
+    def test_one_roll_alone_is_rejected(self):
+        with self.assertRaises(ValueError):
+            rules.resolve_spell_damage(9, damage_roll=4, soak=2, size=0)
+
+    def test_cli_spell_mode(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            cli.main(["exchange", "--spell-damage", "9", "--damage-roll",
+                      "6", "--soak", "2", "--soak-roll", "3", "--size",
+                      "0"])
+        self.assertIn("10 through -- Medium wound", out.getvalue())
+
+    def test_cli_melee_still_requires_bases(self):
+        with self.assertRaises(SystemExit):
+            with redirect_stdout(io.StringIO()):
+                cli.main(["exchange", "--soak", "2", "--size", "0"])

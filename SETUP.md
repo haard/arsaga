@@ -21,6 +21,14 @@ player (protocol.md, "Pressure and fate"): adopt none at all if
 the player wants none; a license is standing feedback, never a
 scheduled event.
 
+Offer the optional house rules the kit ships (`state/saga.md`,
+"Optional house rules" — the reputation drip and the language
+drip): each is OFF (RAW) unless the player switches it on. For
+each one adopted, write its status line in `saga.md` and set its
+switch in `state/ledger.toml` `[houserules]` (step 3). Declining
+them now closes nothing: either can be switched on later in
+play, by the same act.
+
 ## 2. The play contract
 
 Walk `state/protocol.md` with the player. The sections marked
@@ -28,8 +36,11 @@ as **setup choices** carry the play-test defaults; each one's
 HTML comment names the alternatives — offer them, and write
 whatever the player chooses as the active rule in place of the
 default. Confirm each choice section explicitly: content
-limits, advancement discipline, troupe seasons, cast
-composition, the troupe's register, tone. For a
+limits, risk dice calibration, advancement discipline,
+character shakedown, troupe seasons, cast composition, the
+troupe's register, words and deeds (where the saga sits
+between talk and action — ask it as the HTML comment
+phrases it), tone. For a
 single-character saga, trim the troupe sections that are
 inert. The OOC channel and the safeguards are core — they are
 confirmed, not chosen.
@@ -65,8 +76,9 @@ stub) and creates `state/ledger.db`. Then hand-edit
   `dashboards` (`state/active.md`), `sheets`
   (`state/characters/`).
 - `[economy] denominations` — the saga's canonical currency.
-- `[houserules]` — only if the player adopts the reputation
-  drip or another config-backed rule.
+- `[houserules]` — `reputation_drip` and `language_drip`, true
+  for each optional house rule the player adopted in step 1
+  (absent or false is RAW); `ledger brief` names those on.
 
 ## 4. The characters
 
@@ -96,6 +108,15 @@ character:
 3. Write the player-facing org mirror at the repo root,
    `<name>.org`: the same content, player-facing, with its
    generated block stubs for `render` to fill.
+
+The build is a draft until its shakedown closes (protocol.md,
+"Character shakedown", unless the player chose the frozen
+build): settle with the player what the shakedown is — the
+first played season by default, or a named leg — and mark it on
+the dashboard as "SHAKEDOWN OPEN". Write the open questions the
+shakedown should test (a virtue's worth, a flaw's weight, the
+voice) on the sheet, so its close has a list to confirm against.
+The same holds for any character who joins the troupe later.
 
 ## 5. The world
 
@@ -127,6 +148,17 @@ it, however the harness names the mechanism — a compaction
 prompt, a summarizer instruction, an /compact template. The
 block is written to be injected verbatim, below its rule line.
 
+For Claude Code, the pattern the first saga set up: a
+`CLAUDE.md` at the repo root that imports `AGENTS.md` (`@AGENTS.md`)
+so it loads every session and after every compaction, followed by
+a "# Compact instructions" section carrying the `COMPACT.md` block
+verbatim (re-copy it whenever `COMPACT.md` changes); and a
+`.claude/settings.json` `SessionStart` hook with matcher `compact`
+that runs `python3 -m ledger brief`, so the ledger's fold lands
+in context right after every compaction. The kit ships both
+(`CLAUDE.md`, `.claude/settings.json`); delete them on another
+harness. Keep `.claude/settings.local.json` out of git.
+
 If the harness has no such hook, skip this step: the
 post-compaction discipline in `AGENTS.md` ("State protocol" —
 re-read the live layer, run `ledger brief`, the files win)
@@ -141,8 +173,9 @@ directory and starts play; the session-start reads and the
 
 ## House rules as they come
 
-House rules are NOT invented at setup. They are adopted during
-play, with the player, and appended to `state/saga.md` (and
+House rules are NOT invented at setup — beyond the optional
+catalog offered in step 1, which the kit ships ready-made. The
+rest are adopted during play, with the player, and appended to `state/saga.md` (and
 `state/protocol-history.md` when they amend the play contract)
 as they are. RAW covers a saga's whole start; where `rules/`
 lacks a needed subsystem, tell the player instead of

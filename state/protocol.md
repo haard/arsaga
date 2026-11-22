@@ -72,6 +72,45 @@ it.
   accumulating pressure toward a story the player is not
   choosing (AGENTS.md, "Story discipline").
 
+## Risk dice calibration
+
+<!-- Setup choice: the two-sided calibration below is the
+     play-test default, named by the player at the first saga's
+     year close (super-defensive play had become the best
+     strategy). Alternatives to offer: a harsher world (routine
+     legs surface misfortune on a simple die's 9-10 as well as a
+     botch); a gentler one (hazard legs' bad band narrowed); the
+     player's own bands. Whatever is chosen becomes the rule. -->
+
+The surfacing die (AGENTS.md, "Risk surfacing and compression")
+exists because a world left to itself is too passive. It must not
+become uniformly hostile either, or super-defensive play becomes
+the best strategy. Every leg is classed when the risk question is
+asked aloud. The class is visible; the answer stays hidden.
+
+- **Routine leg** (a known road, quiet or friendly ground, no named
+  risk):
+  - One **stress die**.
+  - **Only a botch surfaces a misfortune** (a 0, then a 0 on the
+    botch die; about 1 in 100).
+  - **A total of 10 or more surfaces an unexpected good turn**: a
+    find, a contact, news, a favour (only through the 1-reroll;
+    about 6 in 100).
+  - Anything else runs clean.
+- **Hazard leg** (a named risk on the road; exposure such as silver
+  carried, a lord's attention, hostile ground):
+  - One **simple die** on a two-sided table, fixed before the cast.
+  - Default bands: 1 a good turn; 2–6 clean; 7–9 the named risk,
+    graded; 10 its worst form.
+- **Danger** (walking into a known threat): no surfacing die. It is
+  a played scene.
+- **Precautions shift the bad band down one step, never to nothing.**
+  Escorts, second routes and timing are examples. They also cost
+  something visible: time, wages, notice. Caution never widens the
+  good band. Going out into the world (roads, markets, ruins) is
+  where good turns come from.
+- A surfaced result is a position, not a verdict. Play decides it.
+
 ## Content limits
 
 <!-- Setup choice (SETUP.md, "The play contract"): the list below is
@@ -104,6 +143,50 @@ it.
   on the Storyguide's own authority, even when the player has
   asked for the season to be closed; the split itself is
   always the player's call.
+
+## Character shakedown
+
+<!-- Setup choice: the shakedown is the play-test default. The
+     alternative — the sheet is frozen at the build, and later
+     changes are ordinary rulings or in-world advancement — is
+     valid for a player who wants the build to bind from the
+     first scene. The shakedown's length (a season, a played
+     leg, N sessions) is the player's call either way. -->
+
+- A new player character — at setup, or joining the troupe
+  later — is not set in stone at the build. Its first stretch
+  of play is the SHAKEDOWN: by default its first played
+  season (or a named played leg, if the player sets one),
+  played to discover what works and what does not — the
+  mechanics in motion, the virtues and flaws at the table, the
+  voice.
+- During the shakedown, the build may be revised at the
+  player's catch or on the Storyguide's flag: a virtue or flaw
+  swapped, an ability allocation moved, a characteristic or a
+  spell changed, a detail of name, age, or background
+  corrected. Every revision stays RAW-lawful within the build's
+  own budget (the same points, the same rules) and is recorded
+  in the session log with its reason. The Storyguide flags
+  what plays dead — a virtue never engaged, a flaw that blocks
+  the story the player is choosing, a mismatch between sheet
+  and kit — rather than letting it stand silently.
+- Facts established in shakedown play are canon unless the
+  player strikes them; a struck fact is struck cleanly, never
+  half-kept.
+- The shakedown closes at its season's close (or when the
+  player calls it): the build is CONFIRMED and frozen — the
+  confirmed list (name, Gift, virtues and flaws, personality,
+  anything the shakedown revised) is written on the sheet of
+  record, the state sheet marks the shakedown closed, and the
+  season's awards are proposed and committed as usual. After
+  it, changes are ordinary: in-world advancement, or a ruling
+  logged in `state/saga.md`.
+- Ledger: while the shakedown is open, a revision rebuilds
+  the snapshot — `reverse` the build snapshot and every event
+  stacked on it, load the revised snapshot, re-enter the
+  movements (ledger/CLOSE.md, "Snapshots are cutover-only").
+  The dashboard (`state/active.md`) names every open
+  shakedown.
 
 ## Troupe seasons
 
@@ -191,6 +274,47 @@ it.
 - A license is feedback, not prescription: the Storyguide
   shapes the instrument; the pressure is standing, never a
   single scheduled event.
+
+## Words and deeds
+
+<!-- Setup choice: ask the player "When trouble comes for the
+     troupe, how much of it can be talked down?" and place the
+     saga on the three marks below; the middle mark is the
+     play-test default, named at the first saga's year close
+     after every thread — the bandits included — had yielded to
+     talk. Keep the mark the player picks, delete the others,
+     and keep the standing lines beneath either way. The mark
+     can be moved later by recalibration. -->
+
+Where the saga sits between the council chamber and the open
+road: how much of its trouble yields to speech, and how much
+needs the sword, the spell, flight, or a price paid.
+
+- **The council chamber.** Most trouble is settled by talk,
+  standing, bargain, and law. Actors beyond speech are rare
+  and arrive as events, not as the saga's weather; force is a
+  last resort and costs dearly in standing.
+- **Both roads** (the play-test default). Talk stays a strong
+  tool, one among several. At any time, at least one live
+  thread is one that talk alone cannot solve: its actor wants
+  something the troupe cannot give, or cannot be reached by
+  speech — a predator, the starving, the zealous, the mad, the
+  Infernal, or kin whose grief has gone past speech.
+- **The open road.** Most threads carry an actor beyond speech.
+  Talk buys time, allies, and position; it rarely ends the
+  trouble by itself.
+
+Standing, at every mark:
+
+- An NPC's temperament is fixed before the scene and is not
+  softened on contact. Reasonableness is a trait some actors
+  have, not the world's default — the bandit, the lord, and
+  the beast are as reasonable as they were written to be.
+- The register (`state/undertow.md`) names which live threads
+  carry the beyond-talk weight, so the mark is kept by the
+  world's actors and not by improvised hostility in the scene.
+  A thread named there moves at the world's pace like any
+  other; the note alone escalates nothing.
 
 ## Tone
 

@@ -26,16 +26,33 @@ voice.**
 1. **Open dice first.** Anything the season rolls (aging, counts,
    casts), roll with `python3 -m ledger cast --purpose "..."` in the
    open before narrating — the roll is logged with its purpose.
-2. **Awards — only after the player's explicit confirmation**
+2. **Shakedowns** — before the awards, so a final revision lands
+   on the snapshot the awards stack on. For any character whose
+   shakedown closes this season (state/protocol.md, "Character
+   shakedown"; the dashboard names them): confirm the build with
+   the player,
+   write the confirmed list on the sheet of record, mark the
+   shakedown closed on the sheet and the dashboard, and log the
+   revisions it made in the session log.
+3. **Awards — only after the player's explicit confirmation**
    (protocol.md, "Advancement discipline"). Commit each as an event:
    ```
    python3 -m ledger award <char> --ability "Ride" 2 --season "Spring 1231" --session 22 --source story --reason "..."
    ```
-3. **Confidence** (the close's +3s, or a spend):
+   Optional house rules (state/saga.md, "Optional house rules";
+   `brief` names those on): the **language drip** is proposed with
+   the awards and committed the same way, `--source language-drip`
+   (the ledger checks its limits). Under the **reputation drip**,
+   check each held Reputation ("held: ..." in `reputation`, the
+   bank at or past its raise) and land the raises whose news has
+   spread: `python3 -m ledger reputation <char> --name "..." --group
+   ... --raise --reason "<where the news reached>" --season "..."`.
+   Deeds witnessed this season bank with `reputation ... --points N`.
+4. **Confidence** (the close's +3s, or a spend):
    ```
    python3 -m ledger confidence <char> gain --points 3 --reason "..." --season "..." --session 22
    ```
-4. **Vis, purse, warping, items** — one event per movement, the same
+5. **Vis, purse, warping, items** — one event per movement, the same
    session the movement happens in, not saved for the close:
    ```
    python3 -m ledger vis <char> gain --art Animal --pawns 1 --origin "..." --season "..." --session 22
@@ -45,30 +62,36 @@ voice.**
    The winter drip for every longevity ritual holder is a close-time
    habit (one `warping` event each, every winter).
 
-5. **Render:**
+6. **Render:**
    ```
    python3 -m ledger render
    ```
-6. **Audit — the session is not closed while it fails:**
+7. **Audit — the session is not closed while it fails:**
    ```
    python3 -m ledger audit --strict
    ```
-7. **The prose sync.** After the audit is clean, hand-write the
+8. **The prose sync.** After the audit is clean, hand-write the
    sheets' prose to match `show`: the Confidence ledger lines, the vis
    lines, the purse lines, the warping ledger, the season blocks. This
    is the drift surface; check every line the season touched against
    `python3 -m ledger show <char>`.
-8. **The dashboard's year cap.** The dashboard
+9. **The dashboard's year cap.** The dashboard
    (`state/active.md`) holds at most the last four closed
    seasons. At close, fold blocks older than that — session
    blocks, season records, resolved clocks, resolved pending
    decisions — to `state/history/dashboard.md`, append-only;
    nothing is deleted (AGENTS.md, "State protocol").
-9. **The recalibration question.** One OOC line at close:
+10. **The recalibration question.** One OOC line at close:
    name anything the saga is giving you too much or too little
    of. A named mismatch triggers recalibration
    (state/protocol.md, "Recalibration"); the answer — or its
    absence — is noted in the session log.
+11. **Commit — the restore point.** Last, after the audit is
+    clean and every file is written (session log included):
+    `git add -A && git commit -m "Session N close — <Season Year>"`.
+    `state/ledger.db` is committed with the rest — it is the
+    mechanical source of truth. Check `git status` is clean
+    after; the session is closed when the commit lands.
 
 ## Rules that keep the ledger honest
 
@@ -77,7 +100,10 @@ voice.**
   has events stacked after it — the orphaned events lose their base
   and the fold breaks or lies. Correct mistakes with `reverse` on the
   specific event, or a compensating event; rebuild a snapshot only
-  when the ledger is being migrated, and then re-enter the events.
+  when the ledger is being migrated, or a build is revised during
+  its open shakedown (state/protocol.md, "Character shakedown") —
+  and then reverse the events stacked on it too, newest first,
+  and re-enter them after the revised snapshot.
 - **Every movement is an event at the time it happens.** Trades,
   commissions, wages, harvests, buys — commit when played (the season
   and session stamps carry the story). Entries saved for the close are

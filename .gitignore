@@ -16,3 +16,4 @@
 .vibe/config.toml.bak
 rules/html/
 __pycache__/
+.claude/settings.local.json

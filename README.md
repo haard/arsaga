@@ -13,6 +13,8 @@ plus a premise and a cast.
     ├── AGENTS.md               # the saga's instructions, loaded into every session
     ├── SETUP.md                # the one-time new-saga bootstrap, read on setup
     ├── COMPACT.md              # the compaction-instruction block, injected at setup if the harness supports one
+    ├── CLAUDE.md               # Claude Code entry: imports AGENTS.md, carries the COMPACT.md block
+    ├── .claude/settings.json   # Claude Code: post-compaction `ledger brief` hook
     ├── README.md               # this file
     ├── journal.org             # player-facing season journal (stub until setup)
     ├── dramatis-personae.org   # player-facing cast memory aid (stub)

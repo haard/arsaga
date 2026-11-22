@@ -15,7 +15,9 @@ of downtime (AGENTS.md, "State protocol").>
 
 <One line per character: where they are, their current
 business, what awaits them. The active character is named
-here.>
+here, and any character still in its shakedown is marked
+"SHAKEDOWN OPEN — closes <season>" (protocol.md, "Character
+shakedown").>
 
 ## Standing clocks
 
