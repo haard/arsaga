@@ -77,18 +77,15 @@ reads (AGENTS.md, "State protocol").
   changes only by `tools/sync_rules.py` (rules/README.md), and
   `rules/SOURCES.md` names the upstream commit installed. Never invent mechanics; never rely
   on memory for numbers.
-- A searchable knowledge base of the rules corpus (optional;
-  project `ars-magica-5e`) — the full corpus
-  (all markdown files, including supplements), searchable
-  from sessions. Locator only: the hit names the
-  `source_path`; the authority is the file in `rules/`. To set it
-  up (or re-ingest after any `rules/` change): `okb ingest <paths>
-  --project ars-magica-5e` with the client credentials from
-  `~/.config/okb` (the server skips unchanged files). Known client
-  quirk: the installed okb client sends null section headers for
-  markdown preamble, which the hosted server rejects — upgrade okb
-  or patch `Document.to_dict` in `okb/ingest.py` to coerce nulls to
-  `""` if the ingest errors with "None is not of type 'string'".
+- A searchable knowledge base of the rules corpus (optional) —
+  every markdown file under `rules/`, supplements and third-party
+  included, searchable from sessions. A locator only: a hit names
+  its source file, and the authority is that file in `rules/`.
+  Whatever tool hosts it, re-ingest after any `rules/` change
+  (`tools/sync_rules.py`), and remove the documents of files that
+  change dropped, so no hit points at text that is gone. This
+  saga's setup: <the tool, the project or collection name, and how
+  to ingest — filled in at setup (SETUP.md, step 7), or "none">.
 
 ## One-time
 
@@ -96,5 +93,5 @@ reads (AGENTS.md, "State protocol").
   player asks to set up the saga, not at session start.
 - `COMPACT.md` — the compaction-instruction block, injected
   into the agent harness's summarization prompt at setup if it
-  supports one (SETUP.md, "The compaction instructions"); the
+  supports one (SETUP.md, "The harness"); the
   post-compaction discipline in AGENTS.md holds either way.

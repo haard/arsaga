@@ -188,7 +188,7 @@ The audit must pass before the first session. Then
 each actor's headline balances — the same fold every session
 start will run.
 
-## 7. The compaction instructions
+## 7. The harness
 
 If the agent harness supports a custom compaction
 (summarization) prompt, inject the block in `COMPACT.md` into
@@ -207,10 +207,20 @@ in context right after every compaction. The kit ships both
 (`CLAUDE.md`, `.claude/settings.json`); delete them on another
 harness. Keep `.claude/settings.local.json` out of git.
 
-If the harness has no such hook, skip this step: the
-post-compaction discipline in `AGENTS.md` ("State protocol" —
-re-read the live layer, run `ledger brief`, the files win)
-carries the behavior on its own.
+If the harness has no compaction hook, skip the compaction
+instructions: the post-compaction discipline in `AGENTS.md`
+("State protocol" — re-read the live layer, run `ledger brief`,
+the files win) carries the behavior on its own.
+
+### A rules knowledge base
+
+Ask whether the player has a searchable knowledge base (a vector
+or keyword index the agent can query) to hold `rules/`. If so,
+ingest the corpus and fill in the setup line of the
+knowledge-base entry in `state/INDEX.md` ("Rules"): the tool, the
+project or collection name, how to ingest, and any quirk of that
+tool worth knowing. If not, write "none"; the INDEX and the cards
+carry adjudication on their own.
 
 ## 8. First session
 

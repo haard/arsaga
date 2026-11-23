@@ -41,7 +41,8 @@ the saga, not at session start.
   rules inside supplements the INDEX lists only by book. The KB is a
   locator, never the authority: use it to find the chapter and
   section, then quote from the file in `rules/`. If `rules/` ever
-  changes (`tools/sync_rules.py`, rules/README.md), re-ingest.
+  changes (`tools/sync_rules.py`, rules/README.md), re-ingest, and
+  drop the documents of files the change removed.
 - Dice are honest and open by default: for naturally open rolls
   (yields, combat, skill checks) state the die rolled, all modifiers,
   and the total before narrating the outcome. Roll with the repo's
@@ -386,7 +387,7 @@ invented and then built upon.
   fold is the mechanical check on the summary. The compaction
   summary is a finding aid, not state. When the harness supports a
   custom compaction prompt, `COMPACT.md` is injected into it at
-  setup (SETUP.md, "The compaction instructions"); this discipline
+  setup (SETUP.md, "The harness"); this discipline
   holds either way. If you notice a
   contradiction between files, flag it to the player before proceeding.
 

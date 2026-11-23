@@ -4,7 +4,7 @@ The block below is injected into the agent harness's
 compaction (summarization) prompt at setup, if the harness
 supports one — however it names the mechanism: a compaction
 prompt, a summarizer instruction, an /compact template
-(SETUP.md, "The compaction instructions"). If the harness has
+(SETUP.md, "The harness"). If the harness has
 no such hook, skip it: the discipline in AGENTS.md ("State
 protocol") carries the behavior on its own — after any
 compaction, re-read the live layer and run
