@@ -51,8 +51,8 @@ DE = "reviewed/Ars Magica - Definitive Edition - Split Chapters/"
 DE_SINGLE = "reviewed/Ars Magica - Definitive Edition (Core Rules).md"
 
 # Upstream path -> path under rules/, in install order. Core chapters
-# keep the kit's historical file names (AGENTS.md and the sagas cite
-# them); appendices continue the numbering.
+# carry the short names AGENTS.md and the sagas cite; appendices
+# continue the numbering.
 CORE = [
     ("00. Front Matter", "00-credits-legal.md"),
     ("01. Introduction", "01-introduction.md"),
@@ -80,7 +80,8 @@ CORE = [
     ("Appendix G. Traditional Index", "23-traditional-index.md"),
 ]
 
-# Sourcebooks installed before the switch keep their names.
+# Sourcebook file names set by hand: the names the kit's docs cite,
+# and titles the slug rule reads badly. Others come from slug().
 KEPT_NAMES = {
     "Against the Dark - The Transylvanian Tribunal": "against-the-dark-the-transylvanian-tribunal",
     "Magic - Ancient Magic": "magic-ancient-magic",
@@ -112,7 +113,6 @@ KEPT_NAMES = {
     "Transforming Mythic Europe": "transforming-mythic-europe",
     "Ultima Thule - Mythic Scandinavia": "ultima-thule-mythic-scandinavia",
     "The Dragon and the Bear - The Novgorod Tribunal": "the-dragon-and-the-bear-the-novgorod-tribunal",
-    # Newly installed, named by hand where the slug rule reads badly.
     "Core Rules": "core-rules-5e-pre-definitive",
     "Adventure - Broken Covenant of Calebais": "the-broken-covenant-of-calebais",
     "Through the Aegis - Developed Covenants": "through-the-aegis-developed-covenants",

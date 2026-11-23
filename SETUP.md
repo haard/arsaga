@@ -77,7 +77,7 @@ Options to offer:
 ## 2. The play contract
 
 Walk `state/protocol.md` with the player. The sections marked
-as **setup choices** carry the play-test defaults; each one's
+as **setup choices** carry the kit's defaults; each one's
 HTML comment names the alternatives — offer them, and write
 whatever the player chooses as the active rule in place of the
 default. Confirm each choice section explicitly, in the
@@ -90,8 +90,8 @@ single-character saga, trim the troupe sections that are
 inert. The OOC channel and the safeguards are core — they are
 confirmed, not chosen.
 
-Confirm `state/prose.md` the same way: it ships the
-play-test's style defaults (novelist register, the LitRPG
+Confirm `state/prose.md` the same way: it ships the kit's
+style defaults (novelist register, the LitRPG
 ban, NPC knowledge proportional to means); the player may
 relax or tighten any of it.
 
@@ -196,7 +196,7 @@ it, however the harness names the mechanism — a compaction
 prompt, a summarizer instruction, an /compact template. The
 block is written to be injected verbatim, below its rule line.
 
-For Claude Code, the pattern the first saga set up: a
+For Claude Code: a
 `CLAUDE.md` at the repo root that imports `AGENTS.md` (`@AGENTS.md`)
 so it loads every session and after every compaction, followed by
 a "# Compact instructions" section carrying the `COMPACT.md` block

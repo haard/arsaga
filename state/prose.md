@@ -38,7 +38,7 @@ the same way the play contract does — OOC, logged in
   or any framing that points at the die behind the world, is
   the same register leaking by another door. Dice are rolled in
   the open by default; the rare sealed roll is logged and
-  auditable, never improvised (the two-register rule); the
+  auditable, never improvised; the
   prose never looks back at either.
 
 ## Who knows what

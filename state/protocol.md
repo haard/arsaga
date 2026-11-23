@@ -9,8 +9,8 @@ The Storyguide reads this file at every session start (AGENTS.md,
 amend the contract at any time, OOC; changes take effect
 immediately, are written here as current rules, and logged there.
 
-The sections marked as **setup choices** carry the play-test
-defaults this kit was extracted with; they are confirmed or
+The sections marked as **setup choices** carry the kit's
+defaults; they are confirmed or
 rewritten with the player at setup (SETUP.md, "The play contract")
 — the HTML comments beside them name the alternatives to offer.
 The OOC channel and the safeguards are core to solo play with an
@@ -75,9 +75,7 @@ it.
 ## Risk dice calibration
 
 <!-- Setup choice: the two-sided calibration below is the
-     play-test default, named by the player at the first saga's
-     year close (super-defensive play had become the best
-     strategy). Alternatives to offer: a harsher world (routine
+     default. Alternatives to offer: a harsher world (routine
      legs surface misfortune on a simple die's 9-10 as well as a
      botch); a gentler one (hazard legs' bad band narrowed); the
      player's own bands. Whatever is chosen becomes the rule. -->
@@ -114,7 +112,7 @@ asked aloud. The class is visible; the answer stays hidden.
 ## Content limits
 
 <!-- Setup choice (SETUP.md, "The play contract"): the list below is
-     the play-test default. Alternatives to offer the player: all
+     the default. Alternatives to offer the player: all
      intimate content veiled by default, consent or not; adult
      content off the table entirely; the player's own list in place
      of this one. Whatever is chosen becomes the active rule. -->
@@ -146,7 +144,7 @@ asked aloud. The class is visible; the answer stays hidden.
 
 ## Character shakedown
 
-<!-- Setup choice: the shakedown is the play-test default. The
+<!-- Setup choice: the shakedown is the default. The
      alternative — the sheet is frozen at the build, and later
      changes are ordinary rulings or in-world advancement — is
      valid for a player who wants the build to bind from the
@@ -191,7 +189,7 @@ asked aloud. The class is visible; the answer stays hidden.
 ## Troupe seasons
 
 <!-- Setup choice: the free-allocation troupe below is the
-     play-test default for a multi-character saga. Alternatives
+     default for a multi-character saga. Alternatives
      to offer: one season, one character, played once (simpler
      and stricter — no sequential sides, no SG-driven
      seasons); the player drives everything, nothing runs
@@ -228,8 +226,8 @@ asked aloud. The class is visible; the answer stays hidden.
 
 ## Cast composition
 
-<!-- Setup choice: the varied default is the play-test
-     preference. Alternatives to offer: cast to the setting's
+<!-- Setup choice: the varied cast is the default.
+     Alternatives to offer: cast to the setting's
      own medieval norms and let the world's texture drive it;
      the player's own direction (more women in power no
      gendered defaults at all, and so on). -->
@@ -242,8 +240,8 @@ asked aloud. The class is visible; the answer stays hidden.
 
 ## The troupe's register
 
-<!-- Setup choice: estate privacy is the play-test default for
-     a troupe of friends. Alternatives to offer: open books —
+<!-- Setup choice: estate privacy is the default for a troupe
+     of friends. Alternatives to offer: open books —
      a covenant troupe shares the estate arithmetic by
      default; or privacy keyed to the saga's own premise.
      The troupe's shape itself (covenant, friends, something
@@ -347,9 +345,7 @@ On the road (kept only for a road saga):
 <!-- Setup choice: ask the player "When trouble comes for the
      troupe, how much of it can be talked down?" and place the
      saga on the three marks below; the middle mark is the
-     play-test default, named at the first saga's year close
-     after every thread — the bandits included — had yielded to
-     talk. Keep the mark the player picks, delete the others,
+     default. Keep the mark the player picks, delete the others,
      and keep the standing lines beneath either way. The mark
      can be moved later by recalibration. -->
 
@@ -361,7 +357,7 @@ needs the sword, the spell, flight, or a price paid.
   standing, bargain, and law. Actors beyond speech are rare
   and arrive as events, not as the saga's weather; force is a
   last resort and costs dearly in standing.
-- **Both roads** (the play-test default). Talk stays a strong
+- **Both roads** (the default). Talk stays a strong
   tool, one among several. The register always holds at least
   one thread that talk alone cannot solve: its actor wants
   something the troupe cannot give, or cannot be reached by
@@ -388,11 +384,7 @@ Standing, at every mark:
 
 ## The oracle
 
-<!-- Setup choice: the oracle is the kit's default, offered as a
-     check on the Storyguide's drift toward "yes" — the same drift
-     the play-test's year close found when every thread had
-     yielded to talk ("Words and deeds"). The play-test itself had
-     no oracle; it is adopted from Solitaria. The alternative —
+<!-- Setup choice: the oracle is the default. The alternative —
      the Storyguide decides uncertain answers by judgment alone —
      is valid for a player who prefers it; the sealed rolls are
      then not cast. -->
@@ -437,8 +429,8 @@ authority.
   **Botch?** — cast again on the same column: a Botch or any No
   makes it a botch (the answer goes worse than a plain no); any
   Yes makes it a plain No. A second 10 on the re-cast is the
-  botch. **Exceptional yes** — more than was
-  asked. **But** — a complication on a yes, a mitigation on a no.
+  botch. **Exceptional yes** — more than was asked. **But** — a
+  complication on a yes, a mitigation on a no.
 - **An NPC's answer.** The likelihood starts from the NPC's
   attitude toward the asker — hostile: nearly impossible to
   unlikely; unfriendly: unlikely to possible; neutral: possible;
@@ -459,7 +451,7 @@ authority.
 ## Tone
 
 <!-- Setup choice: the mood, the fairness dial, and the
-     power-fantasy dial below are the play-test defaults.
+     power-fantasy dial below are the defaults.
      Alternatives to offer: a lighter adventure register;
      horror forward; a deadlier world where challenges may be
      hopeless; the player's own mood words. -->

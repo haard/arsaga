@@ -372,7 +372,7 @@ name = "The Saga's Name"
 The ledger asks nothing of a saga except: an `ledger.toml`, an empty
 `ledger.db` after `init`, build snapshots, and org/md files with
 generated blocks where wanted. A new saga starts by copying
-`ledger/` (or referencing the old repo's copy), authoring config,
+`ledger/` (or referencing another saga repo's copy), authoring config,
 and running `init`. No saga fact ever enters the code, so nothing
 needs stripping.
 

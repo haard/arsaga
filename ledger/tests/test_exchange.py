@@ -7,8 +7,7 @@ Sources (saga repo):
   exchanges
 - rules/ref/wounds-fatigue.md: the Wound Table's penalties; "Soak is
   not an action, and thus does not take the Wound Penalty"
-- the play-test saga's elk hunt (its session log): the
-  bull's wounds at Size +4, recomputed after the soak ruling
+- a played elk hunt: a red-deer bull's wounds at Size +2
 """
 
 import io
@@ -163,8 +162,7 @@ class TestWorkedExample(unittest.TestCase):
 
 
 class TestElkHunt(unittest.TestCase):
-    """the play-test saga's elk-hunt bull (its session log):
-    volley 11 and 8 through, two Mediums; mercy thrust 20 through,
+    """A played elk hunt's bull: volley 11 and 8 through, two Mediums; mercy thrust 20 through,
     Heavy. The bull is a rich-ground red deer, Size +2 -- the
     bestiary's range is +1 to +2 (rules/13-bestiary.md), and +2 is
     the size under which all three recorded bands hold (width 7:

@@ -36,7 +36,7 @@ saga's lab access, for one) are labeled setup rulings. When a ruling is supersed
 
 ## Optional house rules (the kit's catalog)
 
-Deviations the play-test adopted and the kit ships ready-made,
+Deviations the kit ships ready-made,
 OFF unless the player switches them on — at setup (SETUP.md,
 step 1) or at any later point by OOC amendment, effective from
 the season named. Each carries its status line; when one is

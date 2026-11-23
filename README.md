@@ -2,10 +2,9 @@
 
 A reusable kit for running a persistent, solo Ars Magica 5th
 Edition saga with an agent CLI: the player plays, the agent
-Storyguides. It was extracted from a play-test saga — the
-state ledger, the open-licensed rules corpus, and the play
-protocol are all saga-agnostic; a new saga is this directory
-plus a premise and a cast.
+Storyguides. The state ledger, the open-licensed rules corpus,
+and the play protocol are saga-agnostic; a new saga is this
+directory plus a premise and a cast.
 
 ## Layout
 

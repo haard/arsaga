@@ -12,8 +12,10 @@ the saga, not at session start.
 
 ## Rules authority
 
-- The `rules/` directory holds the text of Ars Magica 5th Edition,
-  (c) Atlas Games, used under CC BY-SA 4.0.
+- The `rules/` directory holds the open-licensed Ars Magica text —
+  the Definitive Edition core and its sourcebooks — (c) Trident,
+  Inc. d/b/a Atlas Games, used under CC BY-SA 4.0
+  (rules/README.md).
 - Before adjudicating anything mechanical — spell casting, combat,
   aging, advancement, covenant statistics — read the relevant file in
   `rules/`. Never invent mechanics and never rely on memory for numbers,
@@ -308,9 +310,8 @@ invented and then built upon.
   play opens. The history layer under `state/history/` is read
   on demand — grep, never whole files. `state/saga.md` holds the premise
   and the house rules; consult the relevant rule when adjudicating.
-  The optional house rules the saga has switched on (the reputation
-  and language drips, "Optional house rules") are the ones `brief`
-  names; the rest stay RAW.
+  The optional house rules the saga has switched on ("Optional
+  house rules") are the ones `brief` names; the rest stay RAW.
   `state/INDEX.md` maps where everything lives.
 - Layers: `state/active.md` is the dashboard and single status location.
   `state/history/` holds the append-only record — `chronicle.md` (the
