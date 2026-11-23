@@ -21,10 +21,12 @@ plus a premise and a cast.
     ├── ledger/                 # the state ledger: the source of truth for mechanics; the roller (`python3 -m ledger cast`) and the dice log
     │   ├── README.md           # the ledger's design and CLI reference
     │   └── CLOSE.md            # the session-close runbook, in order
-    ├── rules/                  # open-licensed 5e rules text (CC BY-SA 4.0, (c) Atlas Games)
+    ├── rules/                  # open-licensed rules text (CC BY-SA 4.0, (c) Atlas Games): the Definitive core, 00-23
     │   ├── INDEX.md            # consult first, then the card in ref/, then the chapter file
-    │   ├── ref/                # quick-reference cards
-    │   └── supplements/        # optional depth beyond the core
+    │   ├── SOURCES.md          # upstream commit and per-file hashes (tools/sync_rules.py)
+    │   ├── ref/                # quick-reference cards, excerpted by tools/build_ref_cards.py
+    │   ├── supplements/        # every reviewed sourcebook (5e; 3e/4e marked) beyond the core
+    │   └── third-party/        # fan works (Solitaria, Chronology, ...) — never an authority
     ├── state/                  # the Storyguide's notes — the source of truth, never player-facing
     │   ├── INDEX.md            # one-line map of where everything lives
     │   ├── saga.md             # the premise and the house rules (stub until setup)
@@ -38,7 +40,7 @@ plus a premise and a cast.
     │   ├── characters/         # one sheet of record per character
     │   ├── history/            # append-only record; grep on demand, never whole
     │   └── session-log/        # per-session summaries
-    └── tools/                  # the rules-HTML build helper
+    └── tools/                  # sync_rules.py (check/install the corpus), build_ref_cards.py, build_rules_html.py
 
 ## Starting a saga
 
@@ -77,8 +79,11 @@ The kit — the ledger, the scaffolding, and these docs — is
 licensed CC BY-SA 4.0 (see `LICENSE`): attribute the author and
 share adaptations alike.
 
-The rules text under `rules/` is separate: (c) Atlas Games,
-fetched from the Obsidian-published Ars Magica Definitive
-Edition manuscript, CC BY-SA 4.0 — attribute Atlas Games and
+The rules text under `rules/` is separate: (c) Trident, Inc.
+d/b/a Atlas Games, from the open-license Markdown corpus
+(github.com/OriginalMadman/Ars-Magica-Open-License), CC BY-SA
+4.0 — attribute Atlas Games and the Markdown contributors, and
 share adaptations alike if you redistribute it. Each file
-carries its attribution header.
+carries its attribution and provenance header; `rules/SOURCES.md`
+records the upstream commit, and `rules/README.md` how to
+update.

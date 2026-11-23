@@ -71,8 +71,11 @@ reads (AGENTS.md, "State protocol").
   cards; chapter files for nuance. Always live at session start:
   `rules/ref/die-rolls.md`, `rules/ref/spellcasting.md`. On
   trigger: `combat.md` + `wounds-fatigue.md` before any fight,
-  `advancement.md` before proposing awards. `rules/` is static —
-  saga-specific rules notes (errata, if ever) live outside it. Never invent mechanics; never rely
+  `advancement.md` before proposing awards, `travel.md` before a
+  journey is compressed. `rules/` is static —
+  saga-specific rules notes (errata, if ever) live outside it; it
+  changes only by `tools/sync_rules.py` (rules/README.md), and
+  `rules/SOURCES.md` names the upstream commit installed. Never invent mechanics; never rely
   on memory for numbers.
 - A searchable knowledge base of the rules corpus (optional;
   project `ars-magica-5e`) — the full corpus

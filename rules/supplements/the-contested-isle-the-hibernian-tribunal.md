@@ -1,4 +1,5 @@
-Ars Magica 5th Edition text, (c) Atlas Games, used under CC BY-SA 4.0.
+Ars Magica text, (c) Trident, Inc. d/b/a Atlas Games, used under CC BY-SA 4.0 (https://atlas-games.com/arsmagica/openars).
+Source: OriginalMadman/Ars-Magica-Open-License @ 2ce9e8793a, `reviewed/Ars Magica 5e - The Contested Isle - The Hibernian Tribunal.md`; internal links rewritten to this directory's file names (rules/SOURCES.md).
 
 # The Contested Isle: The Hibernian Tribunal
 A sourcebook on Mythic Ireland for Ars Magica 5th Edition.

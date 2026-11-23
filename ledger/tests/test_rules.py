@@ -1,37 +1,51 @@
 """Golden numbers from the rules corpus.
 
 Sources (saga repo, rules/):
-- qrd-ability-and-art-xp-reference.md: cumulative "To Buy" costs
+- 10-long-term-events.md, "Advancement Tables": cumulative "To Buy"
+  costs, read from the chapter itself (scores 1-20)
 - 10-long-term-events.md, "Warping Points and Score": 5/15/30/50/75
 - AGENTS.md advancement shortform: (score + 1) x 5 for abilities,
   (Art + 1) for arts, five times the new score for warping
 """
 
 import unittest
+from pathlib import Path
 
 from ledger import rules
 
 
+RULES = Path(__file__).resolve().parents[2] / "rules"
+
+
+def advancement_table() -> dict[int, tuple[int, int]]:
+    """score -> (Art to buy, Ability to buy), from the core's own
+    "Advancement Tables" sidebar."""
+    text = (RULES / "10-long-term-events.md").read_text(encoding="utf-8")
+    block = text[text.index("> ### Advancement Tables"):]
+    rows = {}
+    for line in block.split("\n")[1:]:
+        if not line.startswith(">"):
+            break
+        cells = [c.strip() for c in line.lstrip("> ").strip("|").split("|")]
+        if cells and cells[0].isdigit():
+            rows[int(cells[0])] = (int(cells[1]), int(cells[3]))
+    return rows
+
+
 class TestCosts(unittest.TestCase):
-    # Ability column of the reference table.
-    ABILITY_TABLE = {
-        1: 5, 2: 15, 3: 30, 4: 50, 5: 75, 6: 105, 7: 140, 8: 180,
-        9: 225, 10: 275, 15: 600, 20: 1050,
-    }
+    def setUp(self):
+        self.table = advancement_table()
 
-    def test_ability_costs_match_reference_table(self):
-        for score, cost in self.ABILITY_TABLE.items():
-            self.assertEqual(rules.ability_cost_to(score), cost, score)
+    def test_table_read(self):
+        self.assertEqual(sorted(self.table), list(range(1, 21)))
 
-    # Art column of the reference table.
-    ART_TABLE = {
-        1: 1, 2: 3, 3: 6, 4: 10, 5: 15, 6: 21, 7: 28, 8: 36,
-        9: 45, 10: 55, 15: 120, 20: 210,
-    }
+    def test_ability_costs_match_core_table(self):
+        for score, (_, ability) in self.table.items():
+            self.assertEqual(rules.ability_cost_to(score), ability, score)
 
-    def test_art_costs_match_reference_table(self):
-        for score, cost in self.ART_TABLE.items():
-            self.assertEqual(rules.art_cost_to(score), cost, score)
+    def test_art_costs_match_core_table(self):
+        for score, (art, _) in self.table.items():
+            self.assertEqual(rules.art_cost_to(score), art, score)
 
     # Warping table: score 1 -> 5 points, 2 -> 15, 3 -> 30, 4 -> 50, 5 -> 75.
     def test_warping_costs_match_table(self):

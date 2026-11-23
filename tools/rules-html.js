@@ -1,19 +1,43 @@
 (function () {
-  var index = window.SEARCH_INDEX;
-  if (!index) return;
-  var pages = index.pages || [];
-
-  pages.forEach(function (p) {
-    p.tl = p.t.toLowerCase();
-    p.s.forEach(function (s) {
-      s.hl = (s.h + " " + s.x).toLowerCase();
-    });
-  });
-
+  // The search index is large; it loads on first use of the search box
+  // (a script tag, so it works from file:// without a server).
+  var pages = null;
+  var loading = false;
   var prefix = (document.body.dataset.prefix || "");
   var input = document.getElementById("search");
   var results = document.getElementById("search-results");
   var timer = null;
+
+  function prepare() {
+    pages = (window.SEARCH_INDEX || {}).pages || [];
+    pages.forEach(function (p) {
+      p.tl = p.t.toLowerCase();
+      p.s.forEach(function (s) {
+        s.hl = (s.h + " " + s.x).toLowerCase();
+      });
+    });
+  }
+
+  function load(then) {
+    if (pages) { if (then) then(); return; }
+    if (loading) return;
+    loading = true;
+    results.innerHTML = '<div class="r-none">Loading search index\u2026</div>';
+    results.classList.add("active");
+    var tag = document.createElement("script");
+    tag.src = prefix + "search-index.js";
+    // Always run the search once loaded: a query typed while the
+    // index was loading would otherwise be dropped, and the loading
+    // notice left standing.
+    tag.onload = function () { prepare(); loading = false; run(); };
+    tag.onerror = function () {
+      loading = false;
+      results.innerHTML = '<div class="r-none">Search index missing.</div>';
+    };
+    document.head.appendChild(tag);
+  }
+
+  input.addEventListener("focus", function () { load(null); });
 
   function esc(s) {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -59,7 +83,11 @@
 
   input.addEventListener("input", function () {
     clearTimeout(timer);
-    timer = setTimeout(function () {
+    timer = setTimeout(function () { load(run); }, 150);
+  });
+
+  function run() {
+    (function () {
       var q = input.value.trim();
       if (!q) {
         results.classList.remove("active");
@@ -80,6 +108,6 @@
       if (!htmlOut) htmlOut = '<div class="r-none">No matches.</div>';
       results.innerHTML = htmlOut;
       results.classList.add("active");
-    }, 150);
-  });
+    })();
+  }
 })();

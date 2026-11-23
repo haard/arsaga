@@ -1,4 +1,5 @@
-Ars Magica 5th Edition text, (c) Atlas Games, used under CC BY-SA 4.0.
+Ars Magica text, (c) Trident, Inc. d/b/a Atlas Games, used under CC BY-SA 4.0 (https://atlas-games.com/arsmagica/openars).
+Source: OriginalMadman/Ars-Magica-Open-License @ 2ce9e8793a, `reviewed/Ars Magica 5e - Art & Academe.md`; internal links rewritten to this directory's file names (rules/SOURCES.md).
 
 # Art & Academe
 A sourcebook supplement for Ars Magica 5th Edition.

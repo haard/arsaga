@@ -6,8 +6,9 @@ Every constant and behavior is traceable to the saga's rules corpus:
   "Die Rolls")
 - Combat: rules/ref/combat.md and rules/ref/wounds-fatigue.md (excerpts
   of rules/11-obstacles.md)
-- Ability and Art XP costs: rules/qrd-ability-and-art-xp-reference.md
-  and the advancement shortform (AGENTS.md): an Ability raises at
+- Ability and Art XP costs: rules/10-long-term-events.md, "Using
+  Experience Points" and its "Advancement Tables" (also
+  rules/ref/advancement.md): an Ability raises at
   (current score + 1) x 5 XP, an Art at (Art + 1) XP
 - Warping: rules/10-long-term-events.md, "Warping Points and Score" --
   increased like an Ability, from Warping Points, at five times the

@@ -197,3 +197,11 @@ blockquote {
   main { margin-left: 0; padding: 1rem; }
   .toc ul { columns: 1; }
 }
+
+/* collapsible nav groups and alert labels */
+.nav-block summary { cursor: pointer; list-style: none; }
+.nav-block summary::-webkit-details-marker { display: none; }
+.nav-block summary::before { content: "\25B8  "; }
+.nav-block[open] summary::before { content: "\25BE  "; }
+.callout-label { display: block; font-family: system-ui, sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.content img { max-width: 100%; }
