@@ -355,11 +355,13 @@ name = "The Saga's Name"
 
 [houserules]
 # Optional house rules (state/saga.md, "Optional house rules"),
-# switched here; absent or false is RAW. `brief` names those on.
+# switched here; absent or false is RAW. `brief` names those on,
+# and warns of an unknown name or a value not true/false (read as RAW).
 # reputation_drip = true   # reputation scores HELD while the news
 #                          # spreads; raises land with `reputation --raise`
 # language_drip = true     # `award --source language-drip` allowed,
 #                          # and its limits checked
+# vis_hunt = true          # documentation only; `brief` names it
 
 [economy]
 # denominations = ["pounds", "shillings"]   # base unit first

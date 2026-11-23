@@ -100,6 +100,88 @@ Ledger: `language_drip = true`; the award is `ledger award <char>
 --ability "<Language>" N --source language-drip`, and the ledger
 refuses one past the limits above.
 
+### The vis hunt
+
+Status: OFF (RAW). <When adopted: "ON from <season> (player
+amendment, <date>)".>
+
+A season spent in the wilds tracking down vis — RAW has vis come
+from covenant creation and from the story, with no procedure for
+seeking it. Adapted from *Ars Magica Solitaria* by OriginalMadman
+(v0.91b, CC BY-SA 4.0; `rules/third-party/ars-magica-solitaria.md`),
+with its Legend Lore (a 4th Edition ability) read as the 5th
+Edition realm Lore. Suits a road saga's seeker especially
+(protocol.md, "The troupe's base").
+
+- **The season.** A full season in a chosen region, away from the
+  lab; it can turn into a played adventure at any point (the
+  surfacing die, protocol.md, "Risk dice calibration"). Its
+  advancement is Exposure (rules/10-long-term-events.md,
+  "Exposure"), or an adventure award where the season was played.
+- **Vis Hunt Total** = stress die + (Area) Lore of the region +
+  the realm's Lore (Magic Lore by default; Faerie Lore on faerie
+  ground) + magical aid + assistance.
+  - Magical aid: the magnitude of the best Intellego Vim spell
+    the hunter knows, +1 per point of its Mastery; or an item or
+    Second Sight of equivalent use; without an InVi spell,
+    (Int + Sta + Intellego + Vim) / 5.
+  - Assistance: a guide, creature, or ally with real help to
+    give, +1 to +3 (up to +6 for the exceptional).
+  - The Gift's penalty applies to the hunt's dealings with
+    locals unless companions or grogs do the talking.
+  - Hunting close: −3 for the hunter's own district (the
+    Scarcity Factor +1), −6 for ground already walked near home
+    (+2) — safer, and leaner.
+- **Yield** = Vis Hunt Total ÷ Scarcity Factor, rounded down, in
+  pawns:
+
+  | Ground | Scarcity Factor |
+  | --- | --- |
+  | A fantastic, very dangerous regio (aura 8+) | 2 |
+  | A regio (aura 4–8) | 3–4 |
+  | A magical or faerie forest | 4 |
+  | A remote, dangerous wild | 4–5 |
+  | Rural country | 5 |
+  | Settled country | 6 |
+  | Near a city | 7 |
+  | In a large city | 8 |
+
+  +1 where a covenant has mapped the area, +2 where it has
+  claimed the sources (and a claimed source is Hermetic
+  business — the Code applies). Past 5, rarely worth the season.
+- **Botch dice.** One; +1 on dangerous ground (Scarcity 2–4: a
+  regio, a magical or faerie forest, a remote dangerous wild).
+  Hunting close at −3 rolls one regardless; at −6, none — the
+  stress die cannot botch.
+- **A botched hunt** yields nothing, and the trouble finds the
+  hunter: the season turns into a played adventure, starting
+  from the ground's own danger (its guardian, a rival claimant,
+  an offended faerie, locals who saw too much). Each further 0
+  on the botch dice worsens it a step: a lasting enemy, a wound
+  brought home, or a claim dispute brought under the Code.
+- **Permanent?** The oracle (protocol.md, "The oracle") answers
+  whether the find is a recurring source: possible on frontier
+  ground, unlikely in remote wilds, nearly impossible in rural or
+  covenant-mapped country, and nearly impossible twice over (two
+  yeses needed) in civilized or depleted ground. A permanent
+  source yields half the pawns, every year.
+- **What kind.** A simple die: 1–3 the region's common Form
+  (typically Animal, Herbam, Aquam, Auram, or Terram, of the
+  ground's realm); 4–6 a Form, rolled; 7–8 a Technique, rolled;
+  9 exactly what was sought; 10 special vis — a second die: 1–6
+  Faerie, 7–8 Infernal, 9 Divine, 10 a story's own — then roll
+  its Art.
+- **Guarded?** The oracle again — and a guarded source is an
+  adventure.
+
+All rolls are cast through the ledger (`ledger cast --purpose
+"vis hunt: ..."`), the Total and the Yield in the open, the
+Permanent and Guarded questions sealed as oracle rolls; the
+pawns found are `ledger vis <char> gain` events the season they
+are taken.
+
+Ledger: `vis_hunt = true` (documentation only: `brief` names it).
+
 Everything else is RAW. Where a supplement deviates from the
 Definitive Edition core, the core is authoritative. Consult
 rules/INDEX.md, then the relevant card in rules/ref/, then the

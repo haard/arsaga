@@ -40,6 +40,7 @@ name = ""
 # Optional house rules (state/saga.md). Absent or false is RAW.
 # reputation_drip = false   # scores held while the news spreads
 # language_drip = false     # immersion XP in a living language
+# vis_hunt = false          # the vis hunt (documentation only)
 
 [economy]
 # denominations = ["pounds"]
@@ -198,6 +199,8 @@ HOUSE_RULES = {
     "language_drip": "the language drip: immersion XP in a living"
                      " language (+2 full, +1 partial, to score 3) beside"
                      " the season's other source",
+    "vis_hunt": "the vis hunt: a season seeking vis in the wilds"
+                " (saga.md; no ledger checks)",
 }
 
 LANGUAGE_DRIP_SOURCE = "language-drip"
@@ -215,6 +218,20 @@ def houserule(config: dict, name: str) -> bool:
 
 def active_houserules(config: dict) -> list[str]:
     return [name for name in HOUSE_RULES if houserule(config, name)]
+
+
+def houserule_problems(config: dict) -> list[str]:
+    """Switches in [houserules] that silently read as RAW: names the
+    ledger does not know (a typo), and values other than true/false."""
+    problems = []
+    for name, value in config.get("houserules", {}).items():
+        if name not in HOUSE_RULES:
+            problems.append("unknown house rule %r (known: %s) -- read as RAW"
+                            % (name, ", ".join(HOUSE_RULES)))
+        elif not isinstance(value, bool):
+            problems.append("house rule %s = %r is not true/false -- read as"
+                            " RAW" % (name, value))
+    return problems
 
 
 def _check_language_drip(config, conn, actor, season, name, amount) -> None:
@@ -937,6 +954,8 @@ def format_brief(config: dict, events: list[dict],
     if rules_on:
         out.append("House rules on: " + ", ".join(
             name.replace("_", " ") for name in rules_on))
+    for problem in houserule_problems(config):
+        out.append("WARNING ledger.toml [houserules]: " + problem)
     for actor in order:
         state = states.get(actor)
         if state is None:

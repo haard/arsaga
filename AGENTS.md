@@ -41,7 +41,7 @@ the saga, not at session start.
   rules inside supplements the INDEX lists only by book. The KB is a
   locator, never the authority: use it to find the chapter and
   section, then quote from the file in `rules/`. If `rules/` ever
-  changes, re-ingest.
+  changes (`tools/sync_rules.py`, rules/README.md), re-ingest.
 - Dice are honest and open by default: for naturally open rolls
   (yields, combat, skill checks) state the die rolled, all modifiers,
   and the total before narrating the outcome. Roll with the repo's
@@ -282,6 +282,12 @@ invented and then built upon.
   line: invented material must not contradict the files, must
   not close doors (foreclose player agency or mystery), and
   must not read as knowledge a character could not hold.
+- **Uncertainty goes to the oracle.** Where an NPC's answer or
+  a needed world fact is genuinely open — no RAW roll, nothing
+  in the files, nothing the written temperament decides — the
+  Storyguide casts the sealed oracle rather than choosing
+  (protocol.md, "The oracle", if the saga adopted it). The
+  answer is canon, filed like any deliberate world-move.
 - **The player's catch is the backstop.** The safeguards exist
   for this; a caught leak is rewound, the scene replayed
   clean, and the record corrected at the next file touch.

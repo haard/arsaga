@@ -304,7 +304,9 @@ On the road (kept only for a road saga):
   season (rules/10-long-term-events.md); a road saga keeps
   it. A travelling season is an adventure, practice, or
   exposure source like any other; its legs are classed and
-  rolled per "Risk dice calibration".
+  rolled per "Risk dice calibration". Pace, distances, and the
+  fatigue of hard travel are RAW (rules/11-obstacles.md,
+  "Travel"; the card `rules/ref/travel.md`).
 - **Lodging is a currency.** Shelter comes from hospitality —
   monasteries are bound to it (rules/14-mythic-europe.md),
   magi are expected to give it to visiting magi
@@ -383,6 +385,76 @@ Standing, at every mark:
   world's actors and not by improvised hostility in the scene.
   A thread named there moves at the world's pace like any
   other; the note alone escalates nothing.
+
+## The oracle
+
+<!-- Setup choice: the oracle is the kit's default, offered as a
+     check on the Storyguide's drift toward "yes" — the same drift
+     the play-test's year close found when every thread had
+     yielded to talk ("Words and deeds"). The play-test itself had
+     no oracle; it is adopted from Solitaria. The alternative —
+     the Storyguide decides uncertain answers by judgment alone —
+     is valid for a player who prefers it; the sealed rolls are
+     then not cast. -->
+
+A sealed yes/no roll for the uncertainty the rules do not settle,
+so the Storyguide's answers lean on fixed odds rather than on a
+drift toward "yes". Adapted from *Ars Magica Solitaria* by
+OriginalMadman (v0.91b, CC BY-SA 4.0;
+`rules/third-party/ars-magica-solitaria.md`) — fan rules, adopted
+here as the contract's own; the third-party file is never the
+authority.
+
+- **When.** An NPC's answer to a proposition, request, or offer
+  that their written temperament does not plainly decide; or a
+  world fact the scene now needs that the files and established
+  play do not hold ("Does the merchant have the text?", "Is the
+  source still there?").
+- **Not when.** RAW provides a roll (a skill check, a stress die,
+  a Gift reaction); the files or established play already answer
+  it; the answer is obvious to the character or the story; or
+  knowing now would spend tension the scene should keep.
+- **How.** Frame the question as yes/no, fix the likelihood
+  before the cast, and cast it sealed: `python3 -m ledger cast
+  --type simple --secret --purpose "oracle: <question>
+  (<likelihood>)"`. The answer shows in the fiction; the roll
+  stays auditable like any sealed roll.
+- **Reading the die** (simple die, 1–10):
+
+  | Die | Almost certain | Likely | Possible | Unlikely | Nearly impossible |
+  | --- | --- | --- | --- | --- | --- |
+  | 1 | Exceptional yes | Exceptional yes | Exceptional yes | Exceptional yes | Yes, but |
+  | 2 | Yes, but | No | No | No | No |
+  | 3 | Yes | No, but | No | No | No |
+  | 4 | Yes | Yes, but | No | No | No |
+  | 5 | Yes | Yes | No, but | No | No |
+  | 6 | Yes | Yes | Yes, but | No | No |
+  | 7 | Yes | Yes | Yes | No, but | No |
+  | 8 | Yes | Yes | Yes | Yes, but | No |
+  | 9 | Yes | Yes | Yes | Yes | No, but |
+  | 10 | Botch? | Botch? | Botch? | Botch? | Botch |
+
+  **Botch?** — cast again on the same column: a Botch or any No
+  makes it a botch (the answer goes worse than a plain no); any
+  Yes makes it a plain No. A second 10 on the re-cast is the
+  botch. **Exceptional yes** — more than was
+  asked. **But** — a complication on a yes, a mitigation on a no.
+- **An NPC's answer.** The likelihood starts from the NPC's
+  attitude toward the asker — hostile: nearly impossible to
+  unlikely; unfriendly: unlikely to possible; neutral: possible;
+  friendly: possible to likely; allied: likely to almost
+  certain — then moves a step up for something of real value
+  offered or a strong relationship invoked, a step down for a
+  dangerous or costly ask, and one or two steps down where The
+  Gift is working on them. The attitude comes from the NPC's
+  file and register entry, fixed before the scene ("Words and
+  deeds"), never from how well the player argued; a persuasion
+  roll RAW provides replaces the oracle rather than adding to
+  it.
+- **What it establishes.** An oracle answer is a deliberate
+  world-move (AGENTS.md, "Generated truth"): canon from the
+  moment it is spoken, filed at the next file touch, and never
+  re-rolled because the answer was inconvenient.
 
 ## Tone
 

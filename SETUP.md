@@ -26,12 +26,12 @@ the player wants none; a license is standing feedback, never a
 scheduled event.
 
 Offer the optional house rules the kit ships (`state/saga.md`,
-"Optional house rules" — the reputation drip and the language
-drip): each is OFF (RAW) unless the player switches it on. For
-each one adopted, write its status line in `saga.md` and set its
-switch in `state/ledger.toml` `[houserules]` (step 3). Declining
-them now closes nothing: either can be switched on later in
-play, by the same act.
+"Optional house rules" — the reputation drip, the language
+drip, and the vis hunt): each is OFF (RAW) unless the player
+switches it on. For each one adopted, write its status line in
+`saga.md` and set its switch in `state/ledger.toml`
+`[houserules]` (step 3). Declining them now closes nothing: any
+of them can be switched on later in play, by the same act.
 
 ### Rulings the premise needs
 
@@ -50,7 +50,14 @@ The known case: a road saga's **lab access**. RAW covers
 setting up a lab (rules/08-laboratory.md) and studying vis
 anywhere (rules/10-long-term-events.md), and expects magi to
 give hospitality to visiting magi (rules/15-stories.md) — but
-not working in another magus's lab. Options to offer:
+has no general rule for working in another magus's lab. The
+sourcebooks show the practice without ruling it: Jardin keeps two
+guest laboratories "made available to visiting magi" (chapter
+three), and Collem Leonis's council decides lab rights for its
+prospective members case by case, full privileges following
+service rendered each two-year cycle (chapter six) — both in
+rules/supplements/through-the-aegis-developed-covenants.md.
+Options to offer:
 
 - **By leave of the host.** A guest works in the host's lab at
   the host's leave, for a price the host names — a service, a
@@ -73,12 +80,12 @@ Walk `state/protocol.md` with the player. The sections marked
 as **setup choices** carry the play-test defaults; each one's
 HTML comment names the alternatives — offer them, and write
 whatever the player chooses as the active rule in place of the
-default. Confirm each choice section explicitly: content
-limits, risk dice calibration, advancement discipline,
-character shakedown, troupe seasons, cast composition, the
-troupe's register, the troupe's base, words and deeds (where the saga sits
-between talk and action — ask it as the HTML comment
-phrases it), tone. For a
+default. Confirm each choice section explicitly, in the
+file's order: risk dice calibration, content limits,
+advancement discipline, character shakedown, troupe seasons,
+cast composition, the troupe's register, the troupe's base,
+words and deeds (where the saga sits between talk and action —
+ask it as the HTML comment phrases it), the oracle, tone. For a
 single-character saga, trim the troupe sections that are
 inert. The OOC channel and the safeguards are core — they are
 confirmed, not chosen.
@@ -114,7 +121,8 @@ stub) and creates `state/ledger.db`. Then hand-edit
   `dashboards` (`state/active.md`), `sheets`
   (`state/characters/`).
 - `[economy] denominations` — the saga's canonical currency.
-- `[houserules]` — `reputation_drip` and `language_drip`, true
+- `[houserules]` — `reputation_drip`, `language_drip`, and
+  `vis_hunt`, true
   for each optional house rule the player adopted in step 1
   (absent or false is RAW); `ledger brief` names those on.
 

@@ -34,8 +34,11 @@ name = ""
 # language_drip: immersion XP in a living language beside the season's
 #   other source (`ledger award ... --source language-drip`; the ledger
 #   checks +2 max, once a season, the score-3 cap, no double source).
+# vis_hunt: a season seeking vis in the wilds (saga.md, "The vis
+#   hunt"); documentation only -- `brief` names it when on.
 reputation_drip = false
 language_drip = false
+vis_hunt = false
 
 [economy]
 # Canonical currency denominations for this saga.

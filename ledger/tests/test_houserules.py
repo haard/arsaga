@@ -133,6 +133,17 @@ class TestReputationDrip(unittest.TestCase):
                                  events)
         self.assertIn("House rules on: reputation drip", lines)
 
+    def test_brief_warns_on_unknown_or_malformed_switches(self):
+        lines = cli.format_brief({"houserules": {"langauge_drip": True,
+                                                 "vis_hunt": "true",
+                                                 "language_drip": False}},
+                                 [])
+        warnings = [l for l in lines if l.startswith("WARNING")]
+        self.assertEqual(len(warnings), 2)
+        self.assertIn("'langauge_drip'", warnings[0])
+        self.assertIn("vis_hunt = 'true'", warnings[1])
+        self.assertFalse(any(l.startswith("House rules on") for l in lines))
+
 
 class TestLanguageDrip(unittest.TestCase):
     def setUp(self):
