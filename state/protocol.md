@@ -108,6 +108,30 @@ asked aloud. The class is visible; the answer stays hidden.
   good band. Going out into the world (roads, markets, ruins) is
   where good turns come from.
 - A surfaced result is a position, not a verdict. Play decides it.
+- **One die per stage.** A leg is a stage of the journey: from one
+  place of rest or business to the next, or the whole run agreed
+  with a convoy, however many days it takes. Nights and days inside
+  a stage get no dice of their own. A stage is re-rolled only when
+  the situation materially changes: new company, a new route, new
+  exposure, or a surfaced risk that broke the stage open. The bad
+  band is fixed per die, so slicing a road into short legs
+  multiplies its danger. Size the legs, not the bands.
+- **Class protection honestly.** A guarded convoy, or a lord's men
+  on a trade road in his own peace, is a **routine** leg. A
+  **hazard** die is kept for a named live threat: a raiding season
+  on a frontier, wilderness, or exposure carried alone. There, an
+  escort is the precaution that shifts the bad band.
+- **Grade the bad band by the threat's written position.** Fix the
+  surfaced form from what the threat's register entry says it
+  wants and will risk. Against a defence it would not storm, the
+  bad result is signs, shadowing, a demand or a toll, not an
+  attack. An attack surfaces only where the party is soft or the
+  prize is worth the blood to them.
+- **Consequences are not surfacing dice.** What the world does in
+  answer to the character's own deeds (pursuit, revenge, a lord's
+  summons) is decided from the actors' positions, with the oracle
+  where it is genuinely open. The surfacing die is for risks of the
+  road, not the bill for the character's choices.
 
 ## Content limits
 
