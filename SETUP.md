@@ -121,8 +121,8 @@ stub) and creates `state/ledger.db`. Then hand-edit
   `dashboards` (`state/active.md`), `sheets`
   (`state/characters/`).
 - `[economy] denominations` — the saga's canonical currency.
-- `[houserules]` — `reputation_drip`, `language_drip`, and
-  `vis_hunt`, true
+- `[houserules]` — `reputation_drip`, `language_drip`,
+  `vis_hunt`, and `study_thirds`, true
   for each optional house rule the player adopted in step 1
   (absent or false is RAW); `ledger brief` names those on.
 
