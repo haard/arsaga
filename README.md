@@ -10,6 +10,7 @@ directory plus a premise and a cast.
 
     arsaga/
     ├── AGENTS.md               # the saga's instructions, loaded into every session
+    ├── AGENTS.local.md         # optional, gitignored: local-only instructions, loaded alongside AGENTS.md
     ├── SETUP.md                # the one-time new-saga bootstrap, read on setup
     ├── COMPACT.md              # the compaction-instruction block, injected at setup if the harness supports one
     ├── CLAUDE.md               # Claude Code entry: imports AGENTS.md, carries the COMPACT.md block
@@ -40,6 +41,11 @@ directory plus a premise and a cast.
     │   ├── history/            # append-only record; grep on demand, never whole
     │   └── session-log/        # per-session summaries
     └── tools/                  # sync_rules.py (check/install the corpus), build_ref_cards.py, build_rules_html.py
+
+To add instructions that apply only to your setup and should not
+carry with the kit when you copy or share it, put them in
+`AGENTS.local.md` at the repo root — it is gitignored, and the
+agent loads it alongside `AGENTS.md` whenever it exists.
 
 ## Starting a saga
 

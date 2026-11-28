@@ -10,6 +10,10 @@ The premise, the house rules, and the troupe's shape live in
 from this kit is `SETUP.md` — read it when the player asks to set up
 the saga, not at session start.
 
+If an `AGENTS.local.md` exists at the repo root, include it as well:
+it is gitignored and holds local-only instructions, which take
+precedence over this file where they conflict.
+
 ## Rules authority
 
 - The `rules/` directory holds the open-licensed Ars Magica text —
