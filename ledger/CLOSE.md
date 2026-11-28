@@ -33,7 +33,17 @@ voice.**
    the player,
    write the confirmed list on the sheet of record, mark the
    shakedown closed on the sheet and the dashboard, and log the
-   revisions it made in the session log.
+   revisions it made in the session log. Then check the build
+   snapshot against the confirmed build (`python3 -m ledger log
+   --char <char> --type build_snapshot`): any revision the
+   shakedown made — a virtue or flaw swapped, an allocation
+   moved — must be in the snapshot too.
+   If it is not, rebuild it now, while the shakedown is still the
+   lawful moment (protocol.md, "Character shakedown", the Ledger
+   line; "Snapshots are cutover-only" below). A stale snapshot is
+   never left silently: if the player chooses not to rebuild (the
+   difference touches nothing the ledger computes), say so in the
+   session log, naming what the snapshot still shows.
 3. **Awards — only after the player's explicit confirmation**
    (protocol.md, "Advancement discipline"). Commit each as an event:
    ```
@@ -42,7 +52,10 @@ voice.**
    Optional house rules (state/saga.md, "Optional house rules";
    `brief` names those on): the **language drip** is proposed with
    the awards and committed the same way, `--source language-drip`
-   (the ledger checks its limits). Under the **reputation drip**,
+   (the ledger checks its limits). Under **study in thirds**, the
+   thirds and their sources are proposed with the awards, and each
+   Ability or Art is committed once, as the rounded sum. Under the
+   **reputation drip**,
    check each held Reputation ("held: ..." in `reputation`, the
    bank at or past its raise) and land the raises whose news has
    spread: `python3 -m ledger reputation <char> --name "..." --group

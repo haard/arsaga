@@ -47,7 +47,15 @@ the saga, not at session start.
   drop the documents of files the change removed.
 - Dice are honest and open by default: for naturally open rolls
   (yields, combat, skill checks) state the die rolled, all modifiers,
-  and the total before narrating the outcome. Roll with the repo's
+  and the total before narrating the outcome. Before any roll for a
+  player character, check the sheet of record for what applies to
+  it: a specialty, a Virtue or Flaw that adds or subtracts, removes
+  or adds a botch die, or grants a reroll (Charmed Life, Ways of the
+  (Land), Mythic Characteristic, and the like), and any limit on how a
+  roll may be changed (Confidence cannot be spent on a botch).
+  Name each in the modifiers, or say none applies. A modifier
+  missed is disclosed when caught, and the roll corrected if the
+  outcome would have changed. Roll with the repo's
   roller, `python3 -m ledger cast` — `--type simple|stress`, `--botch N`,
   and `--purpose "..."` (required; every roll is logged) — never with
   improvised or temp scripts. Some rolls are the Storyguide's to keep

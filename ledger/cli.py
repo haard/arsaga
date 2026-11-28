@@ -41,6 +41,7 @@ name = ""
 # reputation_drip = false   # scores held while the news spreads
 # language_drip = false     # immersion XP in a living language
 # vis_hunt = false          # the vis hunt (documentation only)
+# study_thirds = false      # study in thirds of a season (documentation only)
 
 [economy]
 # denominations = ["pounds"]
@@ -201,6 +202,9 @@ HOUSE_RULES = {
                      " the season's other source",
     "vis_hunt": "the vis hunt: a season seeking vis in the wilds"
                 " (saga.md; no ledger checks)",
+    "study_thirds": "study in thirds of a season: study and training"
+                    " counted by the third, XP proportional, summed and"
+                    " rounded at the close (saga.md; no ledger checks)",
 }
 
 LANGUAGE_DRIP_SOURCE = "language-drip"

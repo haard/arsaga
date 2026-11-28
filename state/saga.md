@@ -182,6 +182,48 @@ are taken.
 
 Ledger: `vis_hunt = true` (documentation only: `brief` names it).
 
+### Study in thirds of a season
+
+Status: OFF (RAW). <When adopted: "ON from <season> (player
+amendment, <date>)".>
+
+RAW counts study only by the whole season
+(rules/10-long-term-events.md, "Advancement": one source a
+season). Under this rule a season divides into thirds of about
+four weeks each, so a stay with a teacher or a borrowed summa
+that runs only part of a season still counts.
+
+- **What it covers:** study and training — teaching, training,
+  practice, and study from summae. Laboratory work, invention and
+  enchantment stay whole seasons (RAW). A tractatus still takes a
+  whole season (rules/10, "Studying Tractatus").
+- **The minimum is one third.** Less than about four weeks of a
+  source gives nothing from it.
+- **Proportional experience:** each third gives one third of the
+  source's Source Quality (after the Virtues and Flaws that modify
+  the Advancement Total). The XP is summed per Ability or Art at
+  the season's close and rounded to the nearest whole point,
+  halves up; Affinity and similar multipliers apply to the
+  rounded sum. The teacher's gain limit and the summa's level
+  still cap the gain.
+- **The one-source rule applies per third.** A season may hold up
+  to three sources, one in each third. A teacher spends the same
+  thirds teaching.
+- **Adventure stays RAW:** an adventure award takes the whole
+  season. A character who takes the thirds instead forgoes the
+  season's adventure award (RAW already lets a character decline
+  it to study). Exposure stays RAW: a whole season with no other
+  source.
+- **The language drip**, if on, is unchanged: it runs per season,
+  beside everything else, and never in a third where that
+  language is the source.
+- The thirds are proposed with the season's awards and committed
+  only on the player's confirmation (protocol.md, "Advancement
+  discipline"): one `ledger award` per Ability or Art, the rounded
+  sum, its reason naming the thirds and their sources.
+
+Ledger: `study_thirds = true` (documentation only: `brief` names it).
+
 Everything else is RAW. Where a supplement deviates from the
 Definitive Edition core, the core is authoritative. Consult
 rules/INDEX.md, then the relevant card in rules/ref/, then the

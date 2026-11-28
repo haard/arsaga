@@ -362,6 +362,7 @@ name = "The Saga's Name"
 # language_drip = true     # `award --source language-drip` allowed,
 #                          # and its limits checked
 # vis_hunt = true          # documentation only; `brief` names it
+# study_thirds = true      # documentation only; `brief` names it
 
 [economy]
 # denominations = ["pounds", "shillings"]   # base unit first

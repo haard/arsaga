@@ -36,9 +36,13 @@ name = ""
 #   checks +2 max, once a season, the score-3 cap, no double source).
 # vis_hunt: a season seeking vis in the wilds (saga.md, "The vis
 #   hunt"); documentation only -- `brief` names it when on.
+# study_thirds: study and training counted by the third of a season
+#   (saga.md, "Study in thirds of a season"); documentation only --
+#   `brief` names it when on.
 reputation_drip = false
 language_drip = false
 vis_hunt = false
+study_thirds = false
 
 [economy]
 # Canonical currency denominations for this saga.

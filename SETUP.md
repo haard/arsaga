@@ -27,7 +27,7 @@ scheduled event.
 
 Offer the optional house rules the kit ships (`state/saga.md`,
 "Optional house rules" — the reputation drip, the language
-drip, and the vis hunt): each is OFF (RAW) unless the player
+drip, the vis hunt, and study in thirds of a season): each is OFF (RAW) unless the player
 switches it on. For each one adopted, write its status line in
 `saga.md` and set its switch in `state/ledger.toml`
 `[houserules]` (step 3). Declining them now closes nothing: any
