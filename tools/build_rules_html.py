@@ -2,8 +2,8 @@
 """Build a static, navigable HTML site from the rules/ markdown corpus.
 
 Usage:  python3 tools/build_rules_html.py
-Output: rules/html/  (index.html is a landing page rendered from the
-        repo-root README.md; the corpus pages live under
+Output: rules/html/  (index.html is the landing page from
+        tools/site-index.html; the corpus pages live under
         rules/html/rules/; open rules/html/index.html in a browser,
         no server needed)
 
@@ -62,13 +62,14 @@ def collect_pages() -> list[tuple[str, str]]:
     return [(md, g) for md, g in pages if (RULES / md).exists()]
 
 
-LANDING = "../README.md"  # repo-root readme, rendered as the site root
-SUB = "rules/"            # corpus pages live under this subfolder
+SUB = "rules/"  # corpus pages live under this subfolder
+
+LANDING_TITLE = "Arsaga — a solo Ars Magica saga kit"
+# LANDING_BODY is loaded from site-index.html next to this script;
+# it is raw HTML for the site root, with final hrefs (no fix_links pass).
 
 
 def out_path(md_rel: str) -> str:
-    if md_rel == LANDING:
-        return "index.html"
     if md_rel == "INDEX.md":
         return SUB + "index.html"
     return SUB + md_rel[:-3] + ".html"
@@ -168,12 +169,12 @@ def main() -> int:
     pages = collect_pages()
     md = make_md()
     rendered = {}
-    for md_rel, _ in pages + [(LANDING, "Start Here")]:
+    for md_rel, _ in pages:
         text = convert_alerts((RULES / md_rel).read_text(encoding="utf-8"))
         rendered[md_rel] = md.render(text)
     ids = {m: set(ID_RE.findall(b)) for m, b in rendered.items()}
     loose_ids = {m: {loose(i): i for i in s} for m, s in ids.items()}
-    known = {m for m, _ in pages} | {LANDING}
+    known = {m for m, _ in pages}
     unresolved: dict[str, list[str]] = {}
 
     def fix_links(md_rel: str, body: str) -> str:
@@ -211,7 +212,7 @@ def main() -> int:
 
     groups: dict[str, list] = {}
     titles = {}
-    for md_rel, group in pages + [(LANDING, "Start Here")]:
+    for md_rel, group in pages:
         heads = HEADING_HTML_RE.findall(rendered[md_rel])
         named = [h for h in heads if strip_tags(h[2]) != "Appendices"]
         titles[md_rel] = strip_tags(named[0][2]) if named else md_rel
@@ -221,7 +222,9 @@ def main() -> int:
     search = []
     OUT.mkdir(parents=True, exist_ok=True)
 
-    def emit(md_rel, group, title, body, pager):
+    def emit(md_rel, group, title, body, pager, out=None, new_tab=False):
+        out = out or out_path(md_rel)
+        newtab = ' target="_blank" rel="noopener"' if new_tab else ""
         heads = HEADING_HTML_RE.findall(body)
         first = HEADING_HTML_RE.search(body)
         if first and strip_tags(first.group(3)) == title:
@@ -232,7 +235,7 @@ def main() -> int:
         if first_h > 0 and group != "Start Here":
             body = '<div class="attribution">%s</div>%s' % (
                 body[:first_h], body[first_h:])
-        prefix = "../" * out_path(md_rel).count("/")
+        prefix = "../" * out.count("/")
 
         toc = ['<nav class="toc"><h2>On this page</h2><ul>']
         n_toc = 0
@@ -257,11 +260,12 @@ def main() -> int:
         sections.append(cur)
         for s in sections:
             s["x"] = s["x"].strip()[:240]
-        search.append({"u": out_path(md_rel), "t": title, "s": sections})
+        if md_rel is not None:  # the landing page stays out of the index:
+            search.append({"u": out, "t": title, "s": sections})
+            # rules pages must never link back to the site root
 
-        sidebar = ['<div class="sidebar-inner"><h1 class="brand"><a href="%s'
-                   'index.html">Ars Magica<br><span>Rules &amp; Supplements'
-                   '</span></a></h1>' % prefix,
+        sidebar = ['<div class="sidebar-inner"><h1 class="brand">Ars Magica'
+                   '<br><span>Rules &amp; Supplements</span></h1>',
                    '<input id="search" type="search" placeholder="Search'
                    ' headings…" autocomplete="off">',
                    '<div id="search-results"></div><nav class="site-nav">']
@@ -274,17 +278,18 @@ def main() -> int:
             for e in entries:
                 cls = ' class="current"' if e == md_rel else ""
                 label = re.sub(r"^Chapter \d+[:.]?\s*", "", titles[e])
-                sidebar.append('<li><a href="%s%s"%s>%s</a></li>' % (
-                    prefix, out_path(e), cls, html.escape(label)))
+                sidebar.append('<li><a href="%s%s"%s%s>%s</a></li>' % (
+                    prefix, out_path(e), cls, newtab, html.escape(label)))
             sidebar.append("</ul></details>")
         sidebar.append("</nav></div>")
 
         page = TEMPLATE.format(
             title=html.escape(title), prefix=prefix,
+            newtab=' data-newtab="1"' if new_tab else "",
             sidebar="".join(sidebar),
             toc="".join(toc) if n_toc > 1 else "",
             body=body, pager=pager, css=CSS, js=JS)
-        target = OUT / out_path(md_rel)
+        target = OUT / out
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
 
@@ -301,8 +306,7 @@ def main() -> int:
                 "../" * out_path(md_rel).count("/"), out_path(p),
                 html.escape(titles[p])))
         else:
-            pager.append('<a class="prev" href="%sindex.html">&larr; Cover</a>'
-                         % ("../" * out_path(md_rel).count("/")))
+            pager.append("<span></span>")
         if idx + 1 < len(flat):
             p = flat[idx + 1]
             pager.append('<a class="next" href="%s%s">%s &rarr;</a>' % (
@@ -311,11 +315,13 @@ def main() -> int:
         pager.append("</nav>")
         emit(md_rel, group, titles[md_rel], body, "".join(pager))
 
-    # Landing page: the README rendered at the site root.
-    body = fix_links(LANDING, rendered[LANDING])
-    pager = ('<nav class="pager"><span></span><a class="next" href="%s">'
-             'Enter the rules &rarr;</a></nav>' % out_path("INDEX.md"))
-    emit(LANDING, "Start Here", titles[LANDING], body, pager)
+    # Landing page: the pack's front page at the site root. Its links into
+    # the rules open in a new tab; the rules site never links back.
+    pager = ('<nav class="pager"><span></span><a class="next" href="%s"'
+             ' target="_blank" rel="noopener">Browse the rules &rarr;</a>'
+             '</nav>' % out_path("INDEX.md"))
+    emit(None, "Start Here", LANDING_TITLE, LANDING_BODY, pager,
+         out="index.html", new_tab=True)
 
     (OUT / "search-index.js").write_text(
         "window.SEARCH_INDEX = " + json.dumps(
@@ -331,6 +337,8 @@ def main() -> int:
 
 CSS = (Path(__file__).parent / "rules-html.css").read_text(encoding="utf-8")
 JS = (Path(__file__).parent / "rules-html.js").read_text(encoding="utf-8")
+LANDING_BODY = (Path(__file__).parent / "site-index.html").read_text(
+    encoding="utf-8")
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
@@ -342,7 +350,7 @@ TEMPLATE = """<!DOCTYPE html>
 {css}
 </style>
 </head>
-<body data-prefix="{prefix}">
+<body data-prefix="{prefix}"{newtab}>
 <aside class="sidebar">
 {sidebar}
 </aside>

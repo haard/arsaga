@@ -26,7 +26,8 @@ directory plus a premise and a cast.
     │   ├── SOURCES.md          # upstream commit and per-file hashes (tools/sync_rules.py)
     │   ├── ref/                # quick-reference cards, excerpted by tools/build_ref_cards.py
     │   ├── supplements/        # every reviewed sourcebook (5e; 3e/4e marked) beyond the core
-    │   └── third-party/        # fan works (Solitaria, Chronology, ...) — never an authority
+    │   ├── third-party/        # fan works (Solitaria, Chronology, ...) — never an authority
+    │   └── html/               # the browsable rules site (generated, gitignored: tools/build_rules_html.py)
     ├── state/                  # the Storyguide's notes — the source of truth, never player-facing
     │   ├── INDEX.md            # one-line map of where everything lives
     │   ├── saga.md             # the premise and the house rules (stub until setup)
@@ -40,7 +41,7 @@ directory plus a premise and a cast.
     │   ├── characters/         # one sheet of record per character
     │   ├── history/            # append-only record; grep on demand, never whole
     │   └── session-log/        # per-session summaries
-    └── tools/                  # sync_rules.py (check/install the corpus), build_ref_cards.py, build_rules_html.py
+    └── tools/                  # sync_rules.py (check/install the corpus), build_ref_cards.py, build_rules_html.py (+ site-index.html, rules-html.css, rules-html.js: the rules site)
 
 To add instructions that apply only to your setup and should not
 carry with the kit when you copy or share it, put them in
@@ -77,6 +78,20 @@ agent loads it alongside `AGENTS.md` whenever it exists.
    (`ledger/CLOSE.md`): awards and spends as ledger events,
    `python3 -m ledger render`, then `python3 -m ledger audit
    --strict` — the session is not closed while the audit fails.
+
+## The rules site
+
+The corpus renders to a static, navigable site — no server
+needed:
+
+    pip install markdown-it-py
+    python3 tools/build_rules_html.py   # writes rules/html/
+
+Open `rules/html/index.html` in a browser. The site root is
+`tools/site-index.html` (the kit's front page); the corpus pages
+live under `rules/html/rules/`. GitHub Pages deploys
+`rules/html` on every push to main that touches the corpus or
+the build (`.github/workflows/pages.yml`).
 
 ## Licensing
 

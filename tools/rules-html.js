@@ -4,6 +4,8 @@
   var pages = null;
   var loading = false;
   var prefix = (document.body.dataset.prefix || "");
+  var newtab = document.body.dataset.newtab
+    ? ' target="_blank" rel="noopener"' : "";
   var input = document.getElementById("search");
   var results = document.getElementById("search-results");
   var timer = null;
@@ -99,7 +101,7 @@
       hits.forEach(function (h) {
         var href = prefix + h.p.u + (h.s.i ? "#" + h.s.i : "");
         htmlOut +=
-          '<a href="' + href + '">' +
+          '<a href="' + href + '"' + newtab + '>' +
           '<span class="r-page">' + esc(h.p.t) + "</span>" +
           esc(h.s.h) +
           "<br>" + snippet(h.s.x, q.toLowerCase().split(/\s+/).filter(function (t) { return t.length > 1; })) +

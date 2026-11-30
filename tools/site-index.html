@@ -1,0 +1,121 @@
+<p><strong>Arsaga</strong> is a kit for running a persistent, solo
+<em>Ars Magica</em> 5th Edition saga with an LLM as the Storyguide.
+You play the troupe - a magus, companions, grogs - and the
+agent runs the world, the NPCs, and the rules.</p>
+
+<h2 id="what-you-need">What you need</h2>
+<p>An agent CLI that reads <code>AGENTS.md</code> at the start of every
+session - Mistral Vibe, Claude Code, or a similar tool. You do not
+need to code: you play in natural language, and the agent handles the
+bookkeeping. The kit's instructions, state ledger, and play protocol
+are plain files in the repository, so any agent that follows them
+works.</p>
+
+<h2 id="quick-start">Quick start</h2>
+<ol>
+  <li>Clone or download
+  <a href="https://github.com/haard/arsaga" target="_blank" rel="noopener">the
+  repository</a>.</li>
+  <li>Start a session of your agent CLI in that directory and ask it
+  to <em>set up a new saga</em> - it walks you through the
+  premise, the play contract, the ledger, the characters, and the
+  world.</li>
+  <li>Play: switch characters, call for seasons of downtime, and end
+  the session when you are done.</li>
+</ol>
+
+<h2 id="field-notes">Tips for usage / Field notes</h2>
+<p>Harvested from four play-test sagas: these are the things that did
+not fit into kit instructions or ledger arithmetic.</p>
+
+<h3>Model choice</h3>
+<p>The kit has only been tested with these two models, by the
+author.</p>
+<ul>
+  <li><em>Claude Opus 5.5.</em> Works well; trends towards
+  enforcing RAW, and can be overeager to play out long scenes
+  without player input if not reined in. Simple and readable
+  prose.</li>
+  <li><em>GLM 5.3. (Mistral hosted tested)</em> Works well; trends towards allowing
+  anything the player wants, and uses more flowery prose if not
+  instructed explicitly not to. May inject rare random characters.</li>
+  <li><em>General.</em> The model's guardrails and the kit
+  protocol's guardrails stack on each other, so loosening the
+  kit's guardrails does not help on a model that is stricter
+  than the kit - e.g. Opus.</li>
+</ul>
+
+<h3>Context management</h3>
+<ul>
+  <li><em>Long contexts rot.</em> Past roughly 500k tokens, tested
+  frontier models (Opus 5.5 and GLM 5.3) start to break down with
+  character leakage: persona and knowledge bleed across characters and
+  across the player/Storyguide partition. To fix: compact at scene
+  boundaries, close sessions, and let the files carry the state.</li>
+  <li><em>Keep the live layer small.</em> Read the live state at
+  session start; search the history on demand, never whole. The kit's
+  dashboard caps itself at a year for exactly this reason - a
+  session-start read that keeps growing will eventually grow past the
+  model. You may want to tweak that four-season limit, depending on
+  how fast your saga runs, or cap it at a line count instead of
+  seasons if your pace / content per season fluctuates a lot.</li>
+  <li><em>A rules index helps only if you need it.</em> A semantic
+  index over the corpus saves tokens when you are budgeting hard, but
+  the kit's other context discipline (a small live layer,
+  quick-reference cards loaded on trigger, history searched on
+  demand) may already be enough; the play-test sagas stopped using
+  it.</li>
+</ul>
+
+<h3>Sessions and setup</h3>
+<ul>
+  <li><em>Compact at scene boundaries, never mid-scene.</em>
+  Autocompact can break a scene, so keep it off and compact manually.
+  The kit ships the compaction block (<code>COMPACT.md</code>) and a
+  harness hook that <em>tries</em> to make compact not break
+  things.</li>
+  <li><em>Run the agent sandboxed, in auto.</em> Every mechanical
+  mutation goes through one logged CLI, every roll is logged open or
+  sealed, and every session ends in a git commit - the audit
+  trail is the safety net, so per-step approvals buy little. Sandboxed
+  auto-run plays faster and loses nothing. Unsandboxed LLMs in auto
+  should just never run; if you do, it will bite you, sooner or
+  later. I use
+  <a href="https://github.com/haard/projectwrap" target="_blank" rel="noopener">pwrap</a>
+  which I authored; there are many other ways to keep your LLM locked
+  up.</li>
+  <li><em>The session close is the restore point.</em> Awards,
+  render, <code>audit --strict</code>, commit. A saga that skips
+  closes can drift mechanically, and the strict audit is what catches
+  that.</li>
+  <li><em>Setup is important, but nothing is locked.</em> Pressure
+  licenses, optional house rules, the troupe register, and prose:
+  settling them at setup saves you the cost later. The cost is not a
+  rebuild (LLMs make that cheap), but the meta-layer argument with an
+  agent is not <em>fun</em>.</li>
+  <li><em>Refocus a saga that goes awry.</em> Every session ends in a
+  commit, and commits are save points: you can drop back, tweak the
+  protocol or the premise, and run the season again toward a story
+  you enjoy. That is the purpose of the whole arrangement -
+  the saga exists for the player.</li>
+</ul>
+
+<h2 id="the-rules">The rules</h2>
+<p>The kit ships the open-licensed <em>Ars Magica</em> rules corpus
+(Definitive Edition core, sourcebooks, fan works) rendered as a
+browsable site:</p>
+<p><a href="rules/index.html" target="_blank" rel="noopener"><strong>Browse
+the rules &rarr;</strong></a></p>
+<p>The rules text is (c) Trident, Inc. d/b/a Atlas Games, used under
+<a href="https://atlas-games.com/arsmagica/openars" target="_blank" rel="noopener">CC
+BY-SA 4.0</a>. The rules site stands alone - it does not depend
+on the kit. The kit itself (ledger, scaffolding, docs) is also CC
+BY-SA 4.0.</p>
+
+<h2 id="build-the-rules-site">Build the rules site yourself</h2>
+<pre><code>git clone https://github.com/haard/arsaga
+pip install markdown-it-py
+python3 tools/build_rules_html.py   # writes rules/html/
+</code></pre>
+<p>Then open <code>rules/html/index.html</code> in a browser -
+no server needed.</p>

@@ -2,7 +2,7 @@ name: Deploy rules/html to Pages
 on:
   push:
     branches: [main]
-    paths: ['rules/**', 'tools/build_rules_html.py', '.github/workflows/pages.yml']
+    paths: ['rules/**', 'tools/build_rules_html.py', 'tools/site-index.html', 'tools/rules-html.css', 'tools/rules-html.js', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
