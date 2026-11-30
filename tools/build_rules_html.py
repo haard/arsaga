@@ -264,30 +264,38 @@ def main() -> int:
             search.append({"u": out, "t": title, "s": sections})
             # rules pages must never link back to the site root
 
-        sidebar = ['<div class="sidebar-inner"><h1 class="brand">Ars Magica'
-                   '<br><span>Rules &amp; Supplements</span></h1>',
-                   '<input id="search" type="search" placeholder="Search'
-                   ' headings…" autocomplete="off">',
-                   '<div id="search-results"></div><nav class="site-nav">']
-        for g, entries in groups.items():
-            sidebar.append(
-                '<details class="nav-block"%s><summary class="nav-group">'
-                '%s</summary><ul>' % (
-                    " open" if g in (group, "Start Here") else "",
-                    html.escape(g)))
-            for e in entries:
-                cls = ' class="current"' if e == md_rel else ""
-                label = re.sub(r"^Chapter \d+[:.]?\s*", "", titles[e])
-                sidebar.append('<li><a href="%s%s"%s%s>%s</a></li>' % (
-                    prefix, out_path(e), cls, newtab, html.escape(label)))
-            sidebar.append("</ul></details>")
-        sidebar.append("</nav></div>")
+        sidebar = []
+        if md_rel is None:
+            pass  # the site root: no rules sidebar, no search box
+        else:
+            sidebar += ['<div class="sidebar-inner"><h1 class="brand">Ars'
+                        ' Magica<br><span>Rules &amp; Supplements</span>'
+                        '</h1>',
+                        '<input id="search" type="search" placeholder='
+                        '"Search headings…" autocomplete="off">',
+                        '<div id="search-results"></div>'
+                        '<nav class="site-nav">']
+            for g, entries in groups.items():
+                sidebar.append(
+                    '<details class="nav-block"%s><summary class="nav-group">'
+                    '%s</summary><ul>' % (
+                        " open" if g in (group, "Start Here") else "",
+                        html.escape(g)))
+                for e in entries:
+                    cls = ' class="current"' if e == md_rel else ""
+                    label = re.sub(r"^Chapter \d+[:.]?\s*", "", titles[e])
+                    sidebar.append('<li><a href="%s%s"%s%s>%s</a></li>' % (
+                        prefix, out_path(e), cls, newtab, html.escape(label)))
+                sidebar.append("</ul></details>")
+            sidebar.append("</nav></div>")
 
         page = TEMPLATE.format(
             title=html.escape(title), prefix=prefix,
             newtab=' data-newtab="1"' if new_tab else "",
+            bodyclass=' class="landing"' if md_rel is None else "",
             sidebar="".join(sidebar),
             toc="".join(toc) if n_toc > 1 else "",
+            license="" if md_rel is None else LICENSE_HTML,
             body=body, pager=pager, css=CSS, js=JS)
         target = OUT / out
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -340,6 +348,13 @@ JS = (Path(__file__).parent / "rules-html.js").read_text(encoding="utf-8")
 LANDING_BODY = (Path(__file__).parent / "site-index.html").read_text(
     encoding="utf-8")
 
+LICENSE_HTML = (
+    '<p class="license">Ars Magica text, (c) Trident, Inc. d/b/a Atlas'
+    ' Games,\nused under <a href="https://atlas-games.com/arsmagica/'
+    'openars">CC BY-SA 4.0</a>;\nMarkdown by the contributors credited'
+    ' in each file. Static rendering of\nthe sources in <code>rules/'
+    '</code>.</p>')
+
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -350,7 +365,7 @@ TEMPLATE = """<!DOCTYPE html>
 {css}
 </style>
 </head>
-<body data-prefix="{prefix}"{newtab}>
+<body{bodyclass} data-prefix="{prefix}"{newtab}>
 <aside class="sidebar">
 {sidebar}
 </aside>
@@ -362,10 +377,7 @@ TEMPLATE = """<!DOCTYPE html>
 {body}
 </div>
 {pager}
-<p class="license">Ars Magica text, (c) Trident, Inc. d/b/a Atlas Games,
-used under <a href="https://atlas-games.com/arsmagica/openars">CC BY-SA 4.0</a>;
-Markdown by the contributors credited in each file. Static rendering of
-the sources in <code>rules/</code>.</p>
+{license}
 </article>
 </main>
 <script>

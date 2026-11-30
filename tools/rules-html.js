@@ -8,6 +8,7 @@
     ? ' target="_blank" rel="noopener"' : "";
   var input = document.getElementById("search");
   var results = document.getElementById("search-results");
+  if (!input || !results) return;  // pages without the sidebar (the site root)
   var timer = null;
 
   function prepare() {

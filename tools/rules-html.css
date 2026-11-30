@@ -102,6 +102,9 @@ main {
   margin-left: var(--nav-w);
   padding: 2rem 3rem 4rem;
 }
+/* the site root is a standalone front page: no rules sidebar */
+body.landing .sidebar { display: none; }
+body.landing main { margin-left: 0; }
 .page { max-width: 78ch; margin: 0 auto; }
 .page-title {
   font-size: 2.1rem;
