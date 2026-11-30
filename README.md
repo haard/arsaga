@@ -16,8 +16,8 @@ directory plus a premise and a cast.
     ├── CLAUDE.md               # Claude Code entry: imports AGENTS.md, carries the COMPACT.md block
     ├── .claude/settings.json   # Claude Code: post-compaction `ledger brief` hook
     ├── README.md               # this file
-    ├── journal.org             # player-facing season journal (stub until setup)
-    ├── dramatis-personae.org   # player-facing cast memory aid (stub)
+    ├── journal.org (or .md)    # player-facing season journal (stub until setup)
+    ├── dramatis-personae.org (or .md)  # player-facing cast memory aid (stub)
     ├── ledger/                 # the state ledger: the source of truth for mechanics; the roller (`python3 -m ledger cast`) and the dice log
     │   ├── README.md           # the ledger's design and CLI reference
     │   └── CLOSE.md            # the session-close runbook, in order
@@ -62,8 +62,10 @@ agent loads it alongside `AGENTS.md` whenever it exists.
 
 ## Playing a session
 
-1. The player-facing record is `journal.org` plus the
-   per-character org mirrors; the player never needs to look
+1. The player-facing record is the season journal
+   (`journal.org`, or `journal.md` per the format recorded in
+   `state/saga.md`) plus
+   the per-character mirrors; the player never needs to look
    in `state/`.
 2. Play flows in natural language: the player switches
    characters, calls for seasons of downtime, and ends the

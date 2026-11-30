@@ -9,7 +9,8 @@ name = ""
 [paths]
 # db = "state/ledger.db"   # default: ledger.db beside this file
 # mirrors = []             # files carrying generated blocks, one per
-#                          # player-facing org mirror (<name>.org)
+#                          # player-facing mirror (<name>.org or <name>.md,
+#                          # the format chosen at setup)
 # dashboards = ["state/active.md"]   # files carrying the dashboard block
 # sheets = ["state/characters/"]      # directories holding state sheets
 

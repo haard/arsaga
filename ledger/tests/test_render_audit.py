@@ -39,6 +39,20 @@ class TestRenderBlocks(unittest.TestCase):
         self.assertIn("| Ride | 4 (7/25 toward 5) |  |", new)
         self.assertNotIn("| ability | old |", new)
 
+    def test_apply_pads_content_with_blank_lines(self):
+        # A markdown renderer ends a table only at a blank line; the
+        # markers must not join the rendered table.
+        state = model.ActorState(actor="rothar")
+        state.abilities["Ride"] = 57
+        new = render.apply_blocks(
+            FILE, {("abilities", "rothar"): render.render_section(state, "abilities")})
+        self.assertIn("#+BEGIN: ledger abilities rothar\n\n|", new)
+        self.assertIn("|\n\n#+END:\n", new)
+        # Re-rendering is idempotent.
+        again = render.apply_blocks(
+            new, {("abilities", "rothar"): render.render_section(state, "abilities")})
+        self.assertEqual(again, new)
+
     def test_apply_skips_unrendered_blocks(self):
         new = render.apply_blocks(FILE, {})
         self.assertEqual(new, FILE)

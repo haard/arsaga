@@ -9,6 +9,11 @@ state/history/chronicle.md — the chronicle is the permanent
 record, the dashboard the working state, and the session logs
 the intermediate compression.
 
+Player-facing format: org
+<org or md — the extension of the season journal, the dramatis
+personae, and the per-character mirrors (SETUP.md, §2). Set at
+setup; the agent reads it here, never from which files exist.>
+
 ## Premise
 
 <The saga's premise: the player characters, the setting, the

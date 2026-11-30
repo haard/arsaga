@@ -60,10 +60,13 @@ reads (AGENTS.md, "State protocol").
 
 ## Player-facing (never the source of truth)
 
-- `journal.org` — one entry per in-game season, no game numbers.
-- The per-character org mirrors at the repo root (`<name>.org`) —
+- `journal.org` (or `journal.md`, per the format recorded in
+  `state/saga.md`) —
+  one entry per in-game season, no game numbers.
+- The per-character mirrors at the repo root (`<name>.org` or
+  `<name>.md`, the same choice) —
   refreshed at session close and on request.
-- `dramatis-personae.org` — the cast, player-facing.
+- `dramatis-personae.org` (`.md` likewise) — the cast, player-facing.
 
 ## Rules
 

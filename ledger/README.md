@@ -200,12 +200,16 @@ state sheets:
 
 ```
 #+BEGIN: ledger abilities  — the generated block starts
+
 | Ride | 4 (7/25 toward 5) | battle — the charge, fighting from the saddle |
+
 #+END:
 ```
 
 - `ledger render` rewrites block contents only; file text outside
-  blocks is byte-preserved.
+  blocks is byte-preserved. The content sits between blank lines,
+  so in a `.md` file a markdown renderer shows the table as a table
+  and the markers as plain lines, not extra rows.
 - The note column comes from `note_set` events; rendering never loses
   hand-written flavor that was registered.
 - Same generator emits the markdown-table variant for state sheets if
@@ -341,7 +345,7 @@ name = "The Saga's Name"
 
 [paths]
 # db = "state/ledger.db"   # default: ledger.db beside this file
-# mirrors = ["<name>.org"]            # files carrying generated blocks
+# mirrors = ["<name>.org"]            # files carrying generated blocks (org or md — the extension is the saga's setup choice)
 # dashboards = ["state/active.md"]   # files carrying the dashboard block
 # sheets = ["state/characters/"]      # directories holding state sheets
 

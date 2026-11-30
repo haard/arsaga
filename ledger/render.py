@@ -1,10 +1,13 @@
 """Generated blocks: the ledger tool's writable regions in org/md files.
 
 A block is delimited by org dynamic-block syntax (works as plain text
-in both .org and .md files):
+in both .org and .md files; the content is padded with a blank line on
+each side so a markdown renderer keeps the markers out of a table):
 
     #+BEGIN: ledger <kind> <actor>
+
     ...generated content...
+
     #+END:
 
 ``apply_blocks`` rewrites the content between the markers and
@@ -189,9 +192,12 @@ def apply_blocks(text: str, rendered: dict[tuple[str, str], str]) -> str:
             out.append(lines[i])
             key = (kind, actor or "")
             if key in rendered:
-                content = rendered[key]
-                if content and not content.endswith("\n"):
-                    content += "\n"
+                content = rendered[key].strip("\n")
+                if content:
+                    # Blank lines around the content: a markdown
+                    # renderer ends a table only at a blank line, so
+                    # without them the markers join the table.
+                    content = "\n" + content + "\n\n"
                 out.append(content)
             else:
                 out.extend(lines[i + 1:j])

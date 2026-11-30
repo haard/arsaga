@@ -103,7 +103,7 @@ def audit_files(events: list[dict], files: list[Path],
                     continue
                 expected = render.render_dashboard(
                     states, season, names)
-                actual = block["content"].rstrip("\n")
+                actual = block["content"].strip("\n")
                 if actual == expected:
                     report.blocks_ok += 1
                 else:
@@ -123,7 +123,7 @@ def audit_files(events: list[dict], files: list[Path],
                     % (path, kind, actor))
                 continue
             expected = render.render_section(state, kind)
-            actual = block["content"].rstrip("\n")
+            actual = block["content"].strip("\n")
             if actual == expected:
                 report.blocks_ok += 1
             else:

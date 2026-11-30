@@ -342,8 +342,10 @@ invented and then built upon.
   rewrite on switch.
 - File partition: the player never needs to look in `state/` — it is
   the Storyguide's working notes (source of truth, casts, undertows,
-  unspoiled plans). The player-facing record is `journal.org` plus the
-  per-character org files. Anything the player needs to know — season
+  unspoiled plans). The player-facing record is the season journal
+  (`journal.org`, or `journal.md` per the format recorded in
+  `state/saga.md`)
+  plus the per-character mirrors. Anything the player needs to know — season
   results, awards, XP, standing arrangements — must surface in the
   player-facing files, not only in `state/`.
 - During play: at the end of each scene, append newly established
@@ -380,7 +382,8 @@ invented and then built upon.
   session (state, sheets, `state/ledger.db`) — the restore point.
   The full procedure, in order, is
   `ledger/CLOSE.md` — follow it rather than exploring the ledger.
-- Season journal: `journal.org` (repo root) holds one entry per
+- Season journal: `journal.org` (or `journal.md`, per the
+  format recorded in `state/saga.md`; repo root) holds one entry per
   in-game season, written so the player can refresh memory of
   what happened and in what order: compact prose, the season's
   story in sequence, no game numbers — no XP, scores, Source

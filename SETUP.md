@@ -101,6 +101,22 @@ HTML choice-comments as their sections are settled. Later
 changes are ordinary amendments — OOC, written here, logged
 there.
 
+One kit-level choice sits beside the contract: the
+player-facing file format — org (the kit's default) or
+markdown. It names the extension of the season journal, the
+dramatis personae, and the per-character mirrors; the state
+layer stays markdown either way. Record the choice on the
+`Player-facing format:` line at the top of `state/saga.md`;
+later sessions read the extension from there, never from which
+files happen to exist. If the player chooses markdown, rename
+the two stubs (`journal.org`, `dramatis-personae.org`) to
+`.md`, replace their `#+TITLE:` lines with a top-level heading,
+delete the other `#+KEYWORD:` header lines (`#+OPTIONS:` and
+the like), and convert any `=verbatim=` to backticks. The
+ledger's generated blocks need no conversion: their markers
+stay as plain lines, and `render` sets the content between
+blank lines so a markdown viewer shows the table as a table.
+
 ## 3. The ledger
 
 ```
@@ -117,7 +133,8 @@ stub) and creates `state/ledger.db`. Then hand-edit
   mechanically).
 - `[places]` — named holding actors, if the troupe holds vis
   stocks or communal purses somewhere.
-- `[paths]` — `mirrors` (the player-facing `<name>.org` files),
+- `[paths]` — `mirrors` (the player-facing `<name>.org` or
+  `<name>.md` files, per the format choice in §2),
   `dashboards` (`state/active.md`), `sheets`
   (`state/characters/`).
 - `[economy] denominations` — the saga's canonical currency.
@@ -151,8 +168,9 @@ character:
    of what the snapshot's JSON carries; `extract.py`'s docstring
    shows a worked example.)
 
-3. Write the player-facing org mirror at the repo root,
-   `<name>.org`: the same content, player-facing, with its
+3. Write the player-facing mirror at the repo root,
+   `<name>.org` (or `.md`, the format chosen in §2): the
+   same content, player-facing, with its
    generated block stubs for `render` to fill.
 
 The build is a draft until its shakedown closes (protocol.md,
@@ -171,7 +189,8 @@ live threads — for a road saga, the road instead: where the
 troupe is, its route and its reasons, its followers, the hosts
 it knows, and the first live threads), `state/undertow.md` (the hidden ground truth,
 fixed per AGENTS.md, "Story discipline" — empty is fine at
-setup), and seed `dramatis-personae.org` with the cast the
+setup), and seed `dramatis-personae.org` (`.md` if that was the
+choice) with the cast the
 player has met. Create the per-character history files
 `state/history/<name>.md` and `state/history/chronicle.md`
 with their headers if the stubs do not already carry them.
