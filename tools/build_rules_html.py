@@ -2,8 +2,10 @@
 """Build a static, navigable HTML site from the rules/ markdown corpus.
 
 Usage:  python3 tools/build_rules_html.py
-Output: rules/html/  (index.html + one page per markdown file; open
-        rules/html/index.html in a browser, no server needed)
+Output: rules/html/  (index.html is a landing page rendered from the
+        repo-root README.md; the corpus pages live under
+        rules/html/rules/; open rules/html/index.html in a browser,
+        no server needed)
 
 Requires markdown-it-py (`pip install markdown-it-py`); no pandoc.
 
@@ -60,8 +62,16 @@ def collect_pages() -> list[tuple[str, str]]:
     return [(md, g) for md, g in pages if (RULES / md).exists()]
 
 
+LANDING = "../README.md"  # repo-root readme, rendered as the site root
+SUB = "rules/"            # corpus pages live under this subfolder
+
+
 def out_path(md_rel: str) -> str:
-    return "index.html" if md_rel == "INDEX.md" else md_rel[:-3] + ".html"
+    if md_rel == LANDING:
+        return "index.html"
+    if md_rel == "INDEX.md":
+        return SUB + "index.html"
+    return SUB + md_rel[:-3] + ".html"
 
 
 # ---------------------------------------------------------------------------
@@ -134,12 +144,12 @@ def rel_href(from_md: str, to_html: str) -> str:
     return "../" * out_path(from_md).count("/") + to_html
 
 
-def linkify_index(body: str, known: set[str]) -> str:
+def linkify_index(body: str, known: set[str], prefix: str) -> str:
     """Turn bare file references in INDEX.md into links."""
     def repl(m):
         ref = m.group(0)
         if ref in known:
-            return '<a href="%s">%s</a>' % (out_path(ref), ref)
+            return '<a href="%s%s">%s</a>' % (prefix, out_path(ref), ref)
         return ref
     parts = re.split(r"(<a [^>]*>.*?</a>|<[^>]+>)", body)
     for i, part in enumerate(parts):
@@ -158,12 +168,12 @@ def main() -> int:
     pages = collect_pages()
     md = make_md()
     rendered = {}
-    for md_rel, _ in pages:
+    for md_rel, _ in pages + [(LANDING, "Start Here")]:
         text = convert_alerts((RULES / md_rel).read_text(encoding="utf-8"))
         rendered[md_rel] = md.render(text)
     ids = {m: set(ID_RE.findall(b)) for m, b in rendered.items()}
     loose_ids = {m: {loose(i): i for i in s} for m, s in ids.items()}
-    known = {m for m, _ in pages}
+    known = {m for m, _ in pages} | {LANDING}
     unresolved: dict[str, list[str]] = {}
 
     def fix_links(md_rel: str, body: str) -> str:
@@ -201,7 +211,7 @@ def main() -> int:
 
     groups: dict[str, list] = {}
     titles = {}
-    for md_rel, group in pages:
+    for md_rel, group in pages + [(LANDING, "Start Here")]:
         heads = HEADING_HTML_RE.findall(rendered[md_rel])
         named = [h for h in heads if strip_tags(h[2]) != "Appendices"]
         titles[md_rel] = strip_tags(named[0][2]) if named else md_rel
@@ -210,11 +220,8 @@ def main() -> int:
 
     search = []
     OUT.mkdir(parents=True, exist_ok=True)
-    for md_rel, group in pages:
-        body = fix_links(md_rel, rendered[md_rel])
-        if md_rel == "INDEX.md":
-            body = linkify_index(body, known)
-        title = titles[md_rel]
+
+    def emit(md_rel, group, title, body, pager):
         heads = HEADING_HTML_RE.findall(body)
         first = HEADING_HTML_RE.search(body)
         if first and strip_tags(first.group(3)) == title:
@@ -252,8 +259,9 @@ def main() -> int:
             s["x"] = s["x"].strip()[:240]
         search.append({"u": out_path(md_rel), "t": title, "s": sections})
 
-        sidebar = ['<div class="sidebar-inner"><h1 class="brand">Ars Magica'
-                   '<br><span>Rules &amp; Supplements</span></h1>',
+        sidebar = ['<div class="sidebar-inner"><h1 class="brand"><a href="%s'
+                   'index.html">Ars Magica<br><span>Rules &amp; Supplements'
+                   '</span></a></h1>' % prefix,
                    '<input id="search" type="search" placeholder="Search'
                    ' headings…" autocomplete="off">',
                    '<div id="search-results"></div><nav class="site-nav">']
@@ -271,34 +279,49 @@ def main() -> int:
             sidebar.append("</ul></details>")
         sidebar.append("</nav></div>")
 
+        page = TEMPLATE.format(
+            title=html.escape(title), prefix=prefix,
+            sidebar="".join(sidebar),
+            toc="".join(toc) if n_toc > 1 else "",
+            body=body, pager=pager, css=CSS, js=JS)
+        target = OUT / out_path(md_rel)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page, encoding="utf-8")
+
+    for md_rel, group in pages:
+        body = fix_links(md_rel, rendered[md_rel])
+        if md_rel == "INDEX.md":
+            body = linkify_index(body, known,
+                                 "../" * out_path(md_rel).count("/"))
         idx = flat.index(md_rel)
         pager = ['<nav class="pager">']
         if idx > 0:
             p = flat[idx - 1]
             pager.append('<a class="prev" href="%s%s">&larr; %s</a>' % (
-                prefix, out_path(p), html.escape(titles[p])))
+                "../" * out_path(md_rel).count("/"), out_path(p),
+                html.escape(titles[p])))
         else:
-            pager.append("<span></span>")
+            pager.append('<a class="prev" href="%sindex.html">&larr; Cover</a>'
+                         % ("../" * out_path(md_rel).count("/")))
         if idx + 1 < len(flat):
             p = flat[idx + 1]
             pager.append('<a class="next" href="%s%s">%s &rarr;</a>' % (
-                prefix, out_path(p), html.escape(titles[p])))
+                "../" * out_path(md_rel).count("/"), out_path(p),
+                html.escape(titles[p])))
         pager.append("</nav>")
+        emit(md_rel, group, titles[md_rel], body, "".join(pager))
 
-        page = TEMPLATE.format(
-            title=html.escape(title), prefix=prefix,
-            sidebar="".join(sidebar),
-            toc="".join(toc) if n_toc > 1 else "",
-            body=body, pager="".join(pager), css=CSS, js=JS)
-        target = OUT / out_path(md_rel)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(page, encoding="utf-8")
+    # Landing page: the README rendered at the site root.
+    body = fix_links(LANDING, rendered[LANDING])
+    pager = ('<nav class="pager"><span></span><a class="next" href="%s">'
+             'Enter the rules &rarr;</a></nav>' % out_path("INDEX.md"))
+    emit(LANDING, "Start Here", titles[LANDING], body, pager)
 
     (OUT / "search-index.js").write_text(
         "window.SEARCH_INDEX = " + json.dumps(
             {"pages": search}, ensure_ascii=False) + ";\n", encoding="utf-8")
     print("wrote %d pages to %s (search index %d KiB)" % (
-        len(pages), OUT, (OUT / "search-index.js").stat().st_size // 1024))
+        len(pages) + 1, OUT, (OUT / "search-index.js").stat().st_size // 1024))
     total = sum(len(v) for v in unresolved.values())
     print("unresolved links: %d" % total)
     for md_rel, items in sorted(unresolved.items(), key=lambda kv: -len(kv[1])):
